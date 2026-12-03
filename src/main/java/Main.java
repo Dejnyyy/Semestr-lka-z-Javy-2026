@@ -5,6 +5,10 @@ public class Main {
         int i;
         for(i=0; i<67; i++){
             System.out.println("Ahoj, Dejny byl tu");}
+
+        Inventar inventar = new Inventar();
+
+        System.out.println("WHITEOUT");
     }
 
 }
