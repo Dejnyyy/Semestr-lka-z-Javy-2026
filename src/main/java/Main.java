@@ -5,7 +5,7 @@ public class Main {
 
     public static void main(String[] args) {
 
-        Scanner scanner = new Scanner(System.in);
+        Scanner ctecka = new Scanner(System.in);
 
         Inventar inventar = new Inventar();
 
@@ -46,7 +46,7 @@ public class Main {
 
             try {
 
-                int vyber = Integer.parseInt(scanner.nextLine());
+                int vyber = Integer.parseInt(ctecka.nextLine());
 
                 if (vyber < 1 || vyber > nabidka.length) {
                     System.out.println("Neplatná volba.");
@@ -84,13 +84,13 @@ public class Main {
 
         while (!prikaz.equals("konec")) {
 
-            prikaz = scanner.nextLine();
+            prikaz = ctecka.nextLine();
 
             if (prikaz.equals("napoveda")) {
                 napoveda.vypisNapovedu();
             }
         }
 
-        scanner.close();
+        ctecka.close();
     }
 }
