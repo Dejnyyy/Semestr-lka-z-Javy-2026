@@ -65,6 +65,24 @@ public class Main {
                 System.out.println("Zadej platné číslo.");
             }
         }
+        System.out.println("WHITEOUT");
+
+        Pribeh.vypisUvod();
+        // TODO: výběr 4 předmětů (dělá Incrafak)
+        Pribeh.vypisProbuzeni();
+
+        Napoveda napoveda = new Napoveda();
+        Scanner ctecka = new Scanner(System.in);
+
+        String prikaz = "";
+        while (!prikaz.equals("konec")) {
+            prikaz = ctecka.nextLine();
+
+            if (prikaz.equals("napoveda")) {
+                napoveda.vypisNapovedu();
+            }
+        }
+    }
 
         System.out.println("\nVybavení bylo potvrzeno!");
 
