@@ -1,14 +1,75 @@
+
+import java.util.Scanner;
+
 public class Main {
 
     public static void main(String[] args) {
 
-        int i;
-        for(i=0; i<67; i++){
-            System.out.println("Ahoj, Dejny byl tu");}
+        Scanner scanner = new Scanner(System.in);
 
         Inventar inventar = new Inventar();
 
-        System.out.println("WHITEOUT");
-    }
+        Inventar.TypPredmetu[] nabidka = {
+                Inventar.TypPredmetu.SEKERA,
+                Inventar.TypPredmetu.NUZ,
+                Inventar.TypPredmetu.ZAPALOVAC,
+                Inventar.TypPredmetu.KRESADLO,
+                Inventar.TypPredmetu.LEKARNICKA,
+                Inventar.TypPredmetu.TERMODEKA,
+                Inventar.TypPredmetu.SPACI_PYTEL,
+                Inventar.TypPredmetu.KOVOVA_NADOBA,
+                Inventar.TypPredmetu.RYBARSKA_VYBAVA,
+                Inventar.TypPredmetu.NOUZOVE_POTRAVINY,
+                Inventar.TypPredmetu.SVITILNA,
+                Inventar.TypPredmetu.PITNA_VODA
+        };
 
+        System.out.println("==============================");
+        System.out.println("           WHITEOUT");
+        System.out.println("==============================");
+
+        System.out.println("\nVyber si 4 předměty pro přežití.");
+
+        // Výběr z čtyř předmětů
+        while (inventar.getPocetPredmetu() < 4) {
+
+            System.out.println("\nDostupné vybavení:");
+
+            for (int i = 0; i < nabidka.length; i++) {
+                System.out.println((i + 1) + ". " + nabidka[i]);
+            }
+
+            System.out.print("\nZadej číslo předmětu: ");
+
+            try {
+
+                int vyber = Integer.parseInt(scanner.nextLine());
+
+                if (vyber < 1 || vyber > nabidka.length) {
+                    System.out.println("Neplatná volba.");
+                    continue;
+                }
+
+                Inventar.TypPredmetu vybranyPredmet = nabidka[vyber - 1];
+
+                if (inventar.obsahujePredmet(vybranyPredmet)) {
+                    System.out.println("Tento předmět už máš vybraný.");
+                    continue;
+                }
+
+                inventar.pridejPredmet(vybranyPredmet);
+
+                System.out.println("Vybral sis: " + vybranyPredmet);
+
+            } catch (NumberFormatException e) {
+                System.out.println("Zadej platné číslo.");
+            }
+        }
+
+        System.out.println("\nVybavení bylo potvrzeno!");
+
+        inventar.vypisInventar();
+
+        scanner.close();
+    }
 }

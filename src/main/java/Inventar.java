@@ -1,8 +1,11 @@
+
+import java.util.ArrayList;
+
 public class Inventar {
 
-    public enum Predmety{
+    public enum TypPredmetu {
 
-        //počáteční předměty
+        // Počáteční předměty
         SEKERA,
         NUZ,
         ZAPALOVAC,
@@ -16,7 +19,7 @@ public class Inventar {
         SVITILNA,
         PITNA_VODA,
 
-        //Běžné a vzácné itemy
+        // Běžné a vzácné itemy
         DREVO,
         NEZPRACOVANA_VODA,
         SYROVA_POTRAVA,
@@ -24,6 +27,42 @@ public class Inventar {
         OBVAZ,
         TALISMAN,
         IZOLACNI_VLOZKA,
-        LANO,
+        LANO
+    }
+
+    // Maximální kapacita inventáře
+    private final int MAX_SLOTU = 16;
+
+    // Seznam předmětů hráče
+    private final ArrayList<TypPredmetu> predmety = new ArrayList<>();
+
+    // Přidání předmětu do inventáře
+    public void pridejPredmet(TypPredmetu predmet) {
+
+        if (predmety.size() < MAX_SLOTU) {
+            predmety.add(predmet);
+        }
+    }
+
+    // Vrátí počet předmětů v inventáři
+    public int getPocetPredmetu() {
+        return predmety.size();
+    }
+
+    // Zkontroluje, jestli hráč předmět už vlastní
+    public boolean obsahujePredmet(TypPredmetu predmet) {
+        return predmety.contains(predmet);
+    }
+
+    // Výpis z inventáře
+    public void vypisInventar() {
+
+        System.out.println("\n INVENTÁŘ HRÁČE ");
+
+        for (TypPredmetu predmet : predmety) {
+            System.out.println("- " + predmet);
+        }
+
+        System.out.println("Sloty: " + predmety.size() + "/" + MAX_SLOTU);
     }
 }
