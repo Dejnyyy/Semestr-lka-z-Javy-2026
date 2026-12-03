@@ -31,3 +31,4 @@ bin/
 ### IntelliJ workspace ###
 .idea/workspace.xml
 .idea/shelf/
+target/
