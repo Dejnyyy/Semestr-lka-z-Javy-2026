@@ -13,7 +13,7 @@ public class Main {
         mapa.pridejLokaci(new Lokace("D Jeskyně", "2 náhodné předměty denně", true));
         mapa.pridejLokaci(new Lokace("E Zajíc", "Rozhovor, otázka o lano", false));
 
-        Scanner scanner = new Scanner(System.in);
+        Scanner ctecka = new Scanner(System.in);
 
         Inventar inventar = new Inventar();
 
@@ -54,7 +54,7 @@ public class Main {
 
             try {
 
-                int vyber = Integer.parseInt(scanner.nextLine());
+                int vyber = Integer.parseInt(ctecka.nextLine());
 
                 if (vyber < 1 || vyber > nabidka.length) {
                     System.out.println("Neplatná volba.");
@@ -92,13 +92,13 @@ public class Main {
 
         while (!prikaz.equals("konec")) {
 
-            prikaz = scanner.nextLine();
+            prikaz = ctecka.nextLine();
 
             if (prikaz.equals("napoveda")) {
                 napoveda.vypisNapovedu();
             }
         }
 
-        scanner.close();
+        ctecka.close();
     }
 }
