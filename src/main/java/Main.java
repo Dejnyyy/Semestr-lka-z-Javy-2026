@@ -12,6 +12,10 @@ public class Main {
 
         System.out.println("WHITEOUT");
 
+        Pribeh.vypisUvod();
+        // TODO: výběr 4 předmětů (dělá Incrafak)
+        Pribeh.vypisProbuzeni();
+
         Napoveda napoveda = new Napoveda();
         Scanner ctecka = new Scanner(System.in);
 
