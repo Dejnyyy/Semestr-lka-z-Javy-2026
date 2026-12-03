@@ -28,9 +28,12 @@ public class Main {
         System.out.println("           WHITEOUT");
         System.out.println("==============================");
 
+        // Úvod příběhu
+        Pribeh.vypisUvod();
+
         System.out.println("\nVyber si 4 předměty pro přežití.");
 
-        // Výběr z čtyř předmětů
+        // Výběr čtyř předmětů
         while (inventar.getPocetPredmetu() < 4) {
 
             System.out.println("\nDostupné vybavení:");
@@ -65,28 +68,28 @@ public class Main {
                 System.out.println("Zadej platné číslo.");
             }
         }
-        System.out.println("WHITEOUT");
 
-        Pribeh.vypisUvod();
-        // TODO: výběr 4 předmětů (dělá Incrafak)
+        System.out.println("\nVybavení bylo potvrzeno!");
+
+        // Výpis hráčova inventáře
+        inventar.vypisInventar();
+
+        // Pokračování příběhu
         Pribeh.vypisProbuzeni();
 
+        // Nápověda a herní příkazy
         Napoveda napoveda = new Napoveda();
-        Scanner ctecka = new Scanner(System.in);
 
         String prikaz = "";
+
         while (!prikaz.equals("konec")) {
-            prikaz = ctecka.nextLine();
+
+            prikaz = scanner.nextLine();
 
             if (prikaz.equals("napoveda")) {
                 napoveda.vypisNapovedu();
             }
         }
-    }
-
-        System.out.println("\nVybavení bylo potvrzeno!");
-
-        inventar.vypisInventar();
 
         scanner.close();
     }
