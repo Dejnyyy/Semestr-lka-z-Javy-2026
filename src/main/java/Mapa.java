@@ -3,6 +3,9 @@ public class Mapa {
     private HashSet<Lokace> mapa;
     private Lokace pozice;
 
+    public Mapa() {
+        this.mapa = new HashSet<>();
+    }
     public void pridejLokaci(Lokace novaLokace) {
         mapa.add(novaLokace);
     }
