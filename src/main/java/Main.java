@@ -97,6 +97,9 @@ public class Main {
             if (prikaz.equals("napoveda")) {
                 napoveda.vypisNapovedu();
             }
+            if (prikaz.equals("mapa")) {
+                mapa.vypisMapu();
+            }
         }
 
         ctecka.close();

@@ -8,6 +8,9 @@ public class Mapa {
     }
     public void pridejLokaci(Lokace novaLokace) {
         mapa.add(novaLokace);
+        if (pozice == null) {
+            pozice = mapa.iterator().next();
+        }
     }
 
     public HashSet<Lokace> getMapa() {
@@ -30,5 +33,8 @@ public class Mapa {
         for (Lokace lokace : mapa) {
             System.out.println(lokace.vypis());
         }
+    }
+    public void vypisPozici(){
+        System.out.println("Tvoje aktuální pozice: " + pozice.getNazev());
     }
 }
