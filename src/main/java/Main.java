@@ -1,3 +1,5 @@
+import java.util.Scanner;
+
 public class Main {
 
     public static void main(String[] args) {
@@ -9,6 +11,18 @@ public class Main {
         Inventar inventar = new Inventar();
 
         System.out.println("WHITEOUT");
+
+        Napoveda napoveda = new Napoveda();
+        Scanner ctecka = new Scanner(System.in);
+
+        String prikaz = "";
+        while (!prikaz.equals("konec")) {
+            prikaz = ctecka.nextLine();
+
+            if (prikaz.equals("napoveda")) {
+                napoveda.vypisNapovedu();
+            }
+        }
     }
 
 }
