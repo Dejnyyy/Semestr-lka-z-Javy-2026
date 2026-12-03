@@ -1,9 +1,17 @@
 
 import java.util.Scanner;
-
+import java.util.HashSet;
+import java.util.Set;
 public class Main {
 
     public static void main(String[] args) {
+        Mapa mapa = new Mapa();
+
+        mapa.pridejLokaci(new Lokace("A Základní tábor", "Oheň, sklad, spánek", false));
+        mapa.pridejLokaci(new Lokace("B Zasněžený les", "Dřevo, lov", false));
+        mapa.pridejLokaci(new Lokace("C Zamrzlé jezero", "Voda, ryby", false));
+        mapa.pridejLokaci(new Lokace("D Jeskyně", "2 náhodné předměty denně", true));
+        mapa.pridejLokaci(new Lokace("E Zajíc", "Rozhovor, otázka o lano", false));
 
         Scanner scanner = new Scanner(System.in);
 
