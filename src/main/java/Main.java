@@ -9,6 +9,10 @@ public class Main {
         Inventar inventar = new Inventar();
 
         System.out.println("WHITEOUT");
+
+        Pribeh.vypisUvod();
+        // TODO: výběr 4 předmětů (dělá Incrafak)
+        Pribeh.vypisProbuzeni();
     }
 
 }
