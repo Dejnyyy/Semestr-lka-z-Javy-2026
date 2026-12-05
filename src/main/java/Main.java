@@ -40,40 +40,61 @@ public class Main {
         Pribeh.vypisUvod();
 
         System.out.println("\nVyber si 4 předměty pro přežití.");
+        System.out.println("\nČísla odděl mezerou.");
+
+        for (int i = 0; i < nabidka.length; i++) {
+            System.out.println((i + 1) + ". " + nabidka[i]);
+        }
 
         // Výběr čtyř předmětů
         while (inventar.getPocetPredmetu() < 4) {
 
-            System.out.println("\nDostupné vybavení:");
+            System.out.print("\nZadej čísla předmětů: ");
 
-            for (int i = 0; i < nabidka.length; i++) {
-                System.out.println((i + 1) + ". " + nabidka[i]);
+            String[] vybery = ctecka.nextLine().trim().split("\\s+");
+
+            boolean platnyVyber = true;
+
+            for (String cislo : vybery) {
+
+                try {
+
+                    int vyber = Integer.parseInt(cislo);
+
+                    if (vyber < 1 || vyber > nabidka.length) {
+                        System.out.println("Neplatná volba: " + cislo);
+                        platnyVyber = false;
+                        break;
+                    }
+
+                    Inventar.TypPredmetu vybranyPredmet = nabidka[vyber - 1];
+
+                    if (inventar.obsahujePredmet(vybranyPredmet)) {
+                        System.out.println("Tento předmět už máš vybraný: " + vybranyPredmet);
+                        platnyVyber = false;
+                        break;
+                    }
+
+                    if (inventar.getPocetPredmetu() >= 4) {
+                        System.out.println("Můžeš vybrat maximálně 4 předměty.");
+                        platnyVyber = false;
+                        break;
+                    }
+
+                    inventar.pridejPredmet(vybranyPredmet);
+
+                    System.out.println("Vybral sis: " + vybranyPredmet);
+
+                } catch (NumberFormatException e) {
+                    System.out.println("Neplatný vstup: " + cislo);
+                    platnyVyber = false;
+                    break;
+                }
             }
 
-            System.out.print("\nZadej číslo předmětu: ");
-
-            try {
-
-                int vyber = Integer.parseInt(ctecka.nextLine());
-
-                if (vyber < 1 || vyber > nabidka.length) {
-                    System.out.println("Neplatná volba.");
-                    continue;
-                }
-
-                Inventar.TypPredmetu vybranyPredmet = nabidka[vyber - 1];
-
-                if (inventar.obsahujePredmet(vybranyPredmet)) {
-                    System.out.println("Tento předmět už máš vybraný.");
-                    continue;
-                }
-
-                inventar.pridejPredmet(vybranyPredmet);
-
-                System.out.println("Vybral sis: " + vybranyPredmet);
-
-            } catch (NumberFormatException e) {
-                System.out.println("Zadej platné číslo.");
+            if (inventar.getPocetPredmetu() < 4) {
+                System.out.println("Aktuálně vybráno: "
+                        + inventar.getPocetPredmetu() + "/4");
             }
         }
 
