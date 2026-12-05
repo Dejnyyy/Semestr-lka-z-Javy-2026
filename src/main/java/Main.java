@@ -5,13 +5,28 @@ import java.util.Set;
 public class Main {
 
     public static void main(String[] args) {
-        Mapa mapa = new Mapa();
+         Mapa mapa = new Mapa();
 
-        mapa.pridejLokaci(new Lokace("A Základní tábor", "Oheň, sklad, spánek", false));
-        mapa.pridejLokaci(new Lokace("B Zasněžený les", "Dřevo, lov", false));
-        mapa.pridejLokaci(new Lokace("C Zamrzlé jezero", "Voda, ryby", false));
-        mapa.pridejLokaci(new Lokace("D Jeskyně", "2 náhodné předměty denně", true));
-        mapa.pridejLokaci(new Lokace("E Zajíc", "Rozhovor, otázka o lano", false));
+// Vytvoření lokací
+        Lokace tabor = new Lokace("A Základní tábor", "Oheň, sklad, spánek", false);
+        Lokace les = new Lokace("B Zasněžený les", "Dřevo, lov", false);
+        Lokace jezero = new Lokace("C Zamrzlé jezero", "Voda, ryby", false);
+        Lokace jeskyne = new Lokace("D Jeskyně", "2 náhodné předměty denně", true);
+        Lokace zajic = new Lokace("E Zajíc", "Rozhovor, otázka o lano", false);
+
+// Přidá to lokace do mapy
+        mapa.pridejLokaci(tabor);
+        mapa.pridejLokaci(les);
+        mapa.pridejLokaci(jezero);
+        mapa.pridejLokaci(jeskyne);
+        mapa.pridejLokaci(zajic);
+
+// Propojí lokace
+        mapa.propojLokace(tabor, les);
+        mapa.propojLokace(tabor, jezero);
+        mapa.propojLokace(les, jeskyne);
+        mapa.propojLokace(les, zajic);
+        mapa.propojLokace(jezero, jeskyne);
 
         Scanner ctecka = new Scanner(System.in);
 
@@ -115,11 +130,14 @@ public class Main {
 
             prikaz = ctecka.nextLine();
 
-            if (prikaz.equals("napoveda")) {
-                napoveda.vypisNapovedu();
-            }
-            if (prikaz.equals("mapa")) {
-                mapa.vypisMapu();
+            switch (prikaz) {
+                case "napoveda" -> napoveda.vypisNapovedu();
+                case "mapa" -> mapa.vypisMapu();
+                case "jdi les" -> mapa.jdiNaLokaci(les, inventar);
+                case "jdi jezero" -> mapa.jdiNaLokaci(jezero, inventar);
+                case "jdi tabor" -> mapa.jdiNaLokaci(tabor, inventar);
+                case "jdi jeskyne" -> mapa.jdiNaLokaci(jeskyne, inventar);
+                case "jdi zajic" -> mapa.jdiNaLokaci(zajic, inventar);
             }
         }
 
