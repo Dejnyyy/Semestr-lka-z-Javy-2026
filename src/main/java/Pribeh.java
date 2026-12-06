@@ -31,6 +31,7 @@ public class Pribeh {
             Než zmizí ve tmě, máš pocit, že promluvil.
 
             Vydrž deset dní.
+            (pro příkazy napiš "napoveda")
             """;
 
     public static String getUvod() {

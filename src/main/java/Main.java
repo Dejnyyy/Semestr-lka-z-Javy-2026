@@ -128,16 +128,32 @@ public class Main {
 
         while (!prikaz.equals("konec")) {
 
-            prikaz = ctecka.nextLine();
+            System.out.print("\nZadej příkaz: ");
+            prikaz = ctecka.nextLine().trim().toLowerCase();
 
             switch (prikaz) {
+
                 case "napoveda" -> napoveda.vypisNapovedu();
+
                 case "mapa" -> mapa.vypisMapu();
+
+                case "stav" -> mapa.vypisPozici();
+
+                case "inventar" -> inventar.vypisInventar();
+
                 case "jdi les" -> mapa.jdiNaLokaci(les, inventar);
+
                 case "jdi jezero" -> mapa.jdiNaLokaci(jezero, inventar);
+
                 case "jdi tabor" -> mapa.jdiNaLokaci(tabor, inventar);
+
                 case "jdi jeskyne" -> mapa.jdiNaLokaci(jeskyne, inventar);
+
                 case "jdi zajic" -> mapa.jdiNaLokaci(zajic, inventar);
+
+                case "konec" -> System.out.println("Ukončuji hru...");
+
+                default -> System.out.println("Neznámý příkaz. Zadej napoveda.");
             }
         }
 

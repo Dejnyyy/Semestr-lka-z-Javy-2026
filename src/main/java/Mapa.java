@@ -38,6 +38,11 @@ public class Mapa {
     // Přezsouvání hráče do různých lokací
     public boolean jdiNaLokaci(Lokace cil, Inventar inventar) {
 
+        if (cil == pozice) {
+            System.out.println("Už se nacházíš v této lokaci.");
+            return false;
+        }
+
         if (cil == null) {
             System.out.println("Taková lokace neexistuje.");
             return false;
@@ -65,11 +70,27 @@ public class Mapa {
     }
 
     // Výpis všech lokací
+    // Výpis mapy a propojení lokací
     public void vypisMapu() {
 
+        System.out.println("\n========== MAPA ==========");
+
         for (Lokace lokace : mapa) {
-            System.out.println(lokace.vypis());
+
+            System.out.println("\n" + lokace.getNazev());
+
+            if (lokace.isPotrebujeLano()) {
+                System.out.println("  (Hmmm, chtělo by to lano...)");
+            }
+
+            System.out.println("  Dostupné cesty:");
+
+            for (Lokace soused : spojeni.get(lokace)) {
+                System.out.println("  - " + soused.getNazev());
+            }
         }
+
+        System.out.println("\n==========================");
     }
 
     // Výpis dostupných cest z aktuální pozice
