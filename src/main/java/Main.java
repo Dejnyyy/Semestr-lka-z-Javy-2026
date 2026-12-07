@@ -124,6 +124,9 @@ public class Main {
         // Nápověda a herní příkazy
         Napoveda napoveda = new Napoveda();
 
+        // Herní čas, začíná 1. den v 00:00
+        Cas cas = new Cas();
+
         String prikaz = "";
 
         while (!prikaz.equals("konec")) {
@@ -137,19 +140,53 @@ public class Main {
 
                 case "mapa" -> mapa.vypisMapu();
 
-                case "stav" -> mapa.vypisPozici();
+                case "stav" -> {
+                    cas.vypisCas();
+                    mapa.vypisPozici();
+                }
+
+                case "cekej" -> {
+                    System.out.println("Čekáš jednu hodinu...");
+                    cas.pridejHodiny(1);
+                    cas.vypisCas();
+                }
 
                 case "inventar" -> inventar.vypisInventar();
 
-                case "jdi les" -> mapa.jdiNaLokaci(les, inventar);
+                case "jdi les" -> {
+                    if (mapa.jdiNaLokaci(les, inventar)) {
+                        cas.pridejHodiny(1);
+                        cas.vypisCas();
+                    }
+                }
 
-                case "jdi jezero" -> mapa.jdiNaLokaci(jezero, inventar);
+                case "jdi jezero" -> {
+                    if (mapa.jdiNaLokaci(jezero, inventar)) {
+                        cas.pridejHodiny(1);
+                        cas.vypisCas();
+                    }
+                }
 
-                case "jdi tabor" -> mapa.jdiNaLokaci(tabor, inventar);
+                case "jdi tabor" -> {
+                    if (mapa.jdiNaLokaci(tabor, inventar)) {
+                        cas.pridejHodiny(1);
+                        cas.vypisCas();
+                    }
+                }
 
-                case "jdi jeskyne" -> mapa.jdiNaLokaci(jeskyne, inventar);
+                case "jdi jeskyne" -> {
+                    if (mapa.jdiNaLokaci(jeskyne, inventar)) {
+                        cas.pridejHodiny(1);
+                        cas.vypisCas();
+                    }
+                }
 
-                case "jdi zajic" -> mapa.jdiNaLokaci(zajic, inventar);
+                case "jdi zajic" -> {
+                    if (mapa.jdiNaLokaci(zajic, inventar)) {
+                        cas.pridejHodiny(1);
+                        cas.vypisCas();
+                    }
+                }
 
                 case "konec" -> System.out.println("Končím hru...");
 
