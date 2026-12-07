@@ -12,6 +12,13 @@ public class Barvy {
     public static final String fialova = "\u001B[35m";
     public static final String bila = "\u001B[97m";
 
+    public static final String jasna_cervena = "\u001B[91m";
+    public static final String jasna_zelena = "\u001B[92m";
+    public static final String jasna_zluta = "\u001B[93m";
+    public static final String jasna_modra = "\u001B[94m";
+    public static final String jasna_fialova = "\u001B[95m";
+    public static final String jasna_azurova = "\u001B[96m";
+
     public static final String thicc = "\u001B[1m";
     public static final String kurziva = "\u001B[3m";
     public static final String podtrzene = "\u001B[4m";
