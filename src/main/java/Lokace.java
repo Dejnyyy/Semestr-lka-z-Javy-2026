@@ -22,6 +22,7 @@ public class Lokace {
         return potrebujeLano;
     }
 
+// lokace vyžaduje lano
     public String vypis() {
         String text = "== " + nazev.toUpperCase() + " ==\n" + popis;
         if (potrebujeLano) {

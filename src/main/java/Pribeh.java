@@ -1,8 +1,3 @@
-/**
- * Úvodní příběh hry WHITEOUT.
- * Úvod se zobrazí po spuštění, před výběrem vybavení.
- * Probuzení se zobrazí po potvrzení výběru (den 1, 00:00, základní tábor).
- */
 public class Pribeh {
 
     private static final String UVOD = """

@@ -24,7 +24,7 @@ public class Mapa {
         }
     }
 
-    // Propojení dvou lokací v obou směrech
+    // Propojení dvou lokací ve obou směrech
     public void propojLokace(Lokace lokace1, Lokace lokace2) {
 
         spojeni.get(lokace1).add(lokace2);
@@ -34,6 +34,7 @@ public class Mapa {
     public ArrayList<Lokace> getDostupneLokace() {
         return spojeni.get(pozice);
     }
+
 
     // Přezsouvání hráče do různých lokací
     public boolean jdiNaLokaci(Lokace cil, Inventar inventar) {

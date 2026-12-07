@@ -151,9 +151,9 @@ public class Main {
 
                 case "jdi zajic" -> mapa.jdiNaLokaci(zajic, inventar);
 
-                case "konec" -> System.out.println("Ukončuji hru...");
+                case "konec" -> System.out.println("Končím hru...");
 
-                default -> System.out.println("Neznámý příkaz. Zadej napoveda.");
+                default -> System.out.println("Neznámý příkaz. Zadej ''napoveda''.");
             }
         }
 
