@@ -1,6 +1,7 @@
 public class Pribeh {
 
     private static final String UVOD = """
+            ===========================================================================================
             Mělo to být rutinní nasazení. Turista v nouzi, souřadnice v sedle pod hřebenem,
             předpověď: sněžení, horší viditelnost. Pilot tvrdil, že se otočíte dřív, než se to zavře.
 
@@ -14,9 +15,11 @@ public class Pribeh {
 
             Než tě znovu přemůže tma, stihneš z trosek vytáhnout jen čtyři věci.
             Pro zbytek se už nevrátíš.
+            ===========================================================================================
             """;
 
     private static final String PROBUZENI = """
+            ===========================================================================================           
             Probouzí tě mráz. Je noc. Ležíš pod provizorním přístřeškem u vraku,
             vedle tebe je studené ohniště a pár zásob.
 
@@ -27,6 +30,7 @@ public class Pribeh {
 
             Vydrž deset dní.
             (pro příkazy napiš "napoveda")
+            ===========================================================================================
             """;
 
     public static String getUvod() {
@@ -38,10 +42,10 @@ public class Pribeh {
     }
 
     public static void vypisUvod() {
-        System.out.println(UVOD);
+        System.out.println(Barvy.thicc + UVOD + Barvy.reset);
     }
 
     public static void vypisProbuzeni() {
-        System.out.println(PROBUZENI);
+        System.out.println(Barvy.thicc + PROBUZENI + Barvy.reset);
     }
 }

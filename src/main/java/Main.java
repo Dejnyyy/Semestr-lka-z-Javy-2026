@@ -54,17 +54,17 @@ public class Main {
         // Úvod příběhu
         Pribeh.vypisUvod();
 
-        System.out.println("\nVyber si 4 předměty pro přežití.");
+        System.out.println(Barvy.zelena + "\nVyber si 4 předměty pro přežití." + Barvy.reset);
         System.out.println("\nČísla odděl mezerou.");
 
         for (int i = 0; i < nabidka.length; i++) {
-            System.out.println((i + 1) + ". " + nabidka[i]);
+            System.out.println(Barvy.thicc + (i + 1) + ". " + nabidka[i] + Barvy.reset);
         }
 
         // Výběr čtyř předmětů
         while (inventar.getPocetPredmetu() < 4) {
 
-            System.out.print("\nZadej čísla předmětů: ");
+            System.out.print(Barvy.zelena + "\nZadej čísla předmětů: " + Barvy.reset);
 
             String[] vybery = ctecka.nextLine().trim().split("\\s+");
 
