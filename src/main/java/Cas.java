@@ -36,9 +36,9 @@ public class Cas {
     // Vypíše aktuální čas, např. "Den 1, 05:00"
     public void vypisCas() {
         if (hodina < 10) {
-            System.out.println("Den " + den + ", 0" + hodina + ":00");
+            System.out.println(Barvy.jasna_azurova + "Den " + den + ", 0" + hodina + ":00" + Barvy.reset);
         } else {
-            System.out.println("Den " + den + ", " + hodina + ":00");
+            System.out.println(Barvy.jasna_azurova + "Den " + den + ", " + hodina + ":00" + Barvy.reset);
         }
     }
 }
