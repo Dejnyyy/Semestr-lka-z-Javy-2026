@@ -75,7 +75,8 @@ public class Statistiky {
     }
     public boolean posunHodinu(
             int posuncasu,
-            Lokace pozice) {
+            Lokace pozice,
+            Klima klima) {
         for (int i = 0; i < posuncasu; i++) {
 
             // ještě je potřeba vytvořit aktivity podle kterých se budou měnit statistiky
@@ -87,6 +88,25 @@ public class Statistiky {
 
             if (pozice.getNazev() != "Tabor") {
                 zmen(Ukazatel.PSYCHIKA, -1);
+            }
+
+            //čím nižší klima tím více nám to za každou hodinu bere teplotu a energie
+            //TODO potřeba toto vynechat pokud člověk spí
+            if (klima.getPocasi() == Klima.pocasi.JASNO) {
+                zmen(Ukazatel.TEPLOTA, -3);
+            } else if (klima.getPocasi() == Klima.pocasi.SNĚŽENÍ) {
+                zmen(Ukazatel.TEPLOTA, -4);
+            } else if (klima.getPocasi() == Klima.pocasi.MRÁZ) {
+                zmen(Ukazatel.TEPLOTA, -5);
+            } else if (klima.getPocasi() == Klima.pocasi.BOUŘE) {
+                zmen(Ukazatel.TEPLOTA, -6);
+            }
+            if (klima.getPocasi() == Klima.pocasi.SNĚŽENÍ) {
+                zmen(Ukazatel.ENERGIE, -1);
+            } else if (klima.getPocasi() == Klima.pocasi.MRÁZ) {
+                zmen(Ukazatel.ENERGIE, -2);
+            } else if (klima.getPocasi() == Klima.pocasi.BOUŘE) {
+                zmen(Ukazatel.ENERGIE, -3);
             }
 
             // 2. Penalizace psychiky

@@ -10,6 +10,11 @@ public class Main {
          // Vytvoření statistik
         Statistiky statistiky = new Statistiky();
 
+        //Vytvoření počasí = první den je JASNO
+        Klima klima = new Klima();
+        klima.setPocasi(Klima.pocasi.JASNO);
+
+
         // Vytvoření lokací
         Lokace tabor = new Lokace("A Základní tábor", "Oheň, sklad, spánek", false);
         Lokace les = new Lokace("B Zasněžený les", "Dřevo, lov", false);
@@ -145,13 +150,14 @@ public class Main {
 
                 case "stav" -> {
                     cas.vypisCas();
+                    klima.vypisKlima();
                     mapa.vypisPozici();
                     statistiky.vypisStatistiky();
                 }
 
                 case "cekej" -> {
                     System.out.println("Čekáš jednu hodinu...");
-                    cas.pridejHodiny(1, mapa.getPozice(), statistiky);
+                    cas.pridejHodiny(1, mapa.getPozice(), statistiky, klima);
                     cas.vypisCas();
                 }
 
@@ -159,35 +165,35 @@ public class Main {
 
                 case "jdi les" -> {
                     if (mapa.jdiNaLokaci(les, inventar)) {
-                        cas.pridejHodiny(1, mapa.getPozice(), statistiky);
+                        cas.pridejHodiny(1, mapa.getPozice(), statistiky, klima);
                         cas.vypisCas();
                     }
                 }
 
                 case "jdi jezero" -> {
                     if (mapa.jdiNaLokaci(jezero, inventar)) {
-                        cas.pridejHodiny(1, mapa.getPozice(), statistiky);
+                        cas.pridejHodiny(1, mapa.getPozice(), statistiky, klima);
                         cas.vypisCas();
                     }
                 }
 
                 case "jdi tabor" -> {
                     if (mapa.jdiNaLokaci(tabor, inventar)) {
-                        cas.pridejHodiny(1, mapa.getPozice(), statistiky);
+                        cas.pridejHodiny(1, mapa.getPozice(), statistiky, klima);
                         cas.vypisCas();
                     }
                 }
 
                 case "jdi jeskyne" -> {
                     if (mapa.jdiNaLokaci(jeskyne, inventar)) {
-                        cas.pridejHodiny(1, mapa.getPozice(), statistiky);
+                        cas.pridejHodiny(1, mapa.getPozice(), statistiky, klima);
                         cas.vypisCas();
                     }
                 }
 
                 case "jdi zajic" -> {
                     if (mapa.jdiNaLokaci(zajic, inventar)) {
-                        cas.pridejHodiny(1, mapa.getPozice(), statistiky);
+                        cas.pridejHodiny(1, mapa.getPozice(), statistiky, klima);
                         cas.vypisCas();
                     }
                 }

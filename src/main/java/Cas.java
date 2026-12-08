@@ -10,14 +10,15 @@ public class Cas {
     }
 
     // Posune čas o zadaný počet hodin
-    public void pridejHodiny(int pocet, Lokace pozice, Statistiky statistiky) {
+    public void pridejHodiny(int pocet, Lokace pozice, Statistiky statistiky, Klima aktualniklima) {
         hodina = hodina + pocet;
-        statistiky.posunHodinu(pocet, pozice);
+        statistiky.posunHodinu(pocet, pozice, aktualniklima);
         // Když hodiny přetečou přes půlnoc, začne nový den
         if (hodina >= 24) {
             hodina = hodina - 24;
             den = den + 1;
-            System.out.println(Barvy.zluta + "\nPůlnoc. Začal " + den + ". den." + Barvy.reset);
+            aktualniklima.randPocasiDne(den);
+            System.out.println(Barvy.zluta + "\nPůlnoc. Začal " + den + ". den. Dnes bude " + aktualniklima.getPocasi() + Barvy.reset);
 
             if (den == 11) {
                 System.out.println(Barvy.jasna_zelena + "PŘEŽIL JSI 10 DNÍ – VÍTĚZSTVÍ" + Barvy.reset);
