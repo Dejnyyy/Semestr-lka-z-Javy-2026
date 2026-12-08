@@ -31,23 +31,28 @@ class AkceHraceTest {
         akce = new AkceHrace(mapa, tabor, cas, statistiky, klima, inventar);
     }
 
+    // nastaví statistiku na přesnou hodnotu (zmen jen přičítá)
+    private void nastav(Statistiky.Ukazatel ukazatel, int hodnota) {
+        statistiky.zmen(ukazatel, hodnota - statistiky.get(ukazatel));
+    }
+
     @Test
     void jidloPridaSytostAUbereKus() {
         inventar.pridejPredmet(Inventar.TypPredmetu.NOUZOVE_POTRAVINY);
         inventar.pridejPredmet(Inventar.TypPredmetu.NOUZOVE_POTRAVINY);
-        statistiky.nastav(Statistiky.Ukazatel.SYTOST, 50);
+        nastav(Statistiky.Ukazatel.SYTOST, 50);
 
         assertTrue(akce.pouzij(Inventar.TypPredmetu.NOUZOVE_POTRAVINY));
 
         assertEquals(50 - 2 + 25, statistiky.get(Statistiky.Ukazatel.SYTOST)); // hodina -2, jídlo +25
-        assertEquals(1, inventar.pocet(Inventar.TypPredmetu.NOUZOVE_POTRAVINY));
+        assertEquals(1, akce.pocet(Inventar.TypPredmetu.NOUZOVE_POTRAVINY));
         assertEquals(1, cas.getHodina());
     }
 
     @Test
     void vodaPridaVodu() {
         inventar.pridejPredmet(Inventar.TypPredmetu.PITNA_VODA);
-        statistiky.nastav(Statistiky.Ukazatel.VODA, 40);
+        nastav(Statistiky.Ukazatel.VODA, 40);
 
         akce.pouzij(Inventar.TypPredmetu.PITNA_VODA);
 
@@ -57,7 +62,7 @@ class AkceHraceTest {
     @Test
     void lekarnickaLeci() {
         inventar.pridejPredmet(Inventar.TypPredmetu.LEKARNICKA);
-        statistiky.nastav(Statistiky.Ukazatel.ZDRAVI, 50);
+        nastav(Statistiky.Ukazatel.ZDRAVI, 50);
 
         akce.pouzij(Inventar.TypPredmetu.LEKARNICKA);
 
@@ -69,7 +74,7 @@ class AkceHraceTest {
         inventar.pridejPredmet(Inventar.TypPredmetu.SEKERA);
 
         assertFalse(akce.pouzij(Inventar.TypPredmetu.SEKERA));
-        assertEquals(1, inventar.pocet(Inventar.TypPredmetu.SEKERA));
+        assertEquals(1, akce.pocet(Inventar.TypPredmetu.SEKERA));
         assertEquals(0, cas.getHodina()); // čas neběží
     }
 
@@ -85,7 +90,7 @@ class AkceHraceTest {
         inventar.pridejPredmet(Inventar.TypPredmetu.DREVO);
 
         assertTrue(akce.odhod(Inventar.TypPredmetu.DREVO));
-        assertEquals(1, inventar.pocet(Inventar.TypPredmetu.DREVO));
+        assertEquals(1, akce.pocet(Inventar.TypPredmetu.DREVO));
     }
 
     @Test
@@ -98,7 +103,7 @@ class AkceHraceTest {
 
     @Test
     void odpocinekPridaEnergii() {
-        statistiky.nastav(Statistiky.Ukazatel.ENERGIE, 50);
+        nastav(Statistiky.Ukazatel.ENERGIE, 50);
 
         akce.odpocivej();
 
@@ -122,7 +127,7 @@ class AkceHraceTest {
     @Test
     void seSpacakemSeVyspisLip() {
         inventar.pridejPredmet(Inventar.TypPredmetu.SPACI_PYTEL);
-        statistiky.nastav(Statistiky.Ukazatel.ENERGIE, 50);
+        nastav(Statistiky.Ukazatel.ENERGIE, 50);
 
         assertTrue(akce.spi(2));
 
@@ -132,7 +137,7 @@ class AkceHraceTest {
 
     @Test
     void bezSpacakuJeSpanekHorsi() {
-        statistiky.nastav(Statistiky.Ukazatel.ENERGIE, 50);
+        nastav(Statistiky.Ukazatel.ENERGIE, 50);
 
         akce.spi(3);
 

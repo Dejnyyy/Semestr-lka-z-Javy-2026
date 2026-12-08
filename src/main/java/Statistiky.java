@@ -33,12 +33,6 @@ public class Statistiky {
 
         hodnoty.put(ukazatel, novaHodnota);
     }
-
-    // Nastaví hodnotu natvrdo (při načtení uložené hry)
-    public void nastav(Ukazatel ukazatel, int hodnota) {
-        hodnoty.put(ukazatel, hodnota);
-    }
-
     public boolean jeNaNule(Ukazatel ukazatel) {
         return get(ukazatel) == 0;
     }

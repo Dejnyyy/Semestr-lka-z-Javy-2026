@@ -6,18 +6,56 @@ public class SpravceUlozeni {
     // soubor, kam se hra ukládá
     private final String soubor;
 
-    public SpravceUlozeni(String soubor) {
+    private final Cas cas;
+    private final Klima klima;
+    private final Mapa mapa;
+    private final Statistiky statistiky;
+    private final Inventar inventar;
+
+    public SpravceUlozeni(String soubor, Cas cas, Klima klima, Mapa mapa, Statistiky statistiky, Inventar inventar) {
         this.soubor = soubor;
+        this.cas = cas;
+        this.klima = klima;
+        this.mapa = mapa;
+        this.statistiky = statistiky;
+        this.inventar = inventar;
     }
 
-    public boolean existujeUlozeni() {
-        return new File(soubor).exists();
+    // Příkaz uloz, starou uloženou hru přepíše až po potvrzení
+    public void ulozHru(Scanner ctecka) {
+        if (new File(soubor).exists()) {
+            System.out.print("Uložená hra už existuje. Přepsat? (ano/ne): ");
+            if (!ctecka.nextLine().trim().equalsIgnoreCase("ano")) {
+                System.out.println("Hra nebyla uložena.");
+                return;
+            }
+        }
+        try {
+            uloz();
+            System.out.println(Barvy.zelena + "Hra uložena." + Barvy.reset);
+        } catch (IOException e) {
+            System.out.println(Barvy.cervena + "Hru se nepodařilo uložit: " + e.getMessage() + Barvy.reset);
+        }
+    }
+
+    // Příkaz nacti, když je soubor špatně, hra zůstane jak byla
+    public void nactiHru() {
+        if (!new File(soubor).exists()) {
+            System.out.println("Žádná uložená hra není.");
+            return;
+        }
+        try {
+            nacti();
+            System.out.println(Barvy.zelena + "Hra načtena." + Barvy.reset);
+            cas.vypisCas();
+            mapa.vypisPozici();
+        } catch (IOException | NeplatneUlozeniException e) {
+            System.out.println(Barvy.cervena + "Hru nejde načíst: " + e.getMessage() + Barvy.reset);
+        }
     }
 
     // Uloží hru, každá hodnota na jeden řádek
-    public void uloz(Cas cas, Klima klima, Mapa mapa, Statistiky statistiky, Inventar inventar)
-            throws IOException {
-
+    public void uloz() throws IOException {
         try (PrintWriter zapis = new PrintWriter(new FileWriter(soubor))) {
             zapis.println(cas.getDen());
             zapis.println(cas.getHodina());
@@ -35,15 +73,20 @@ public class SpravceUlozeni {
         }
     }
 
-    // Načte hru ve stejném pořadí, jak se ukládala. Když je soubor špatně, hra se nezmění
-    public void nacti(Cas cas, Klima klima, Mapa mapa, Statistiky statistiky, Inventar inventar)
-            throws IOException, NeplatneUlozeniException {
-
+    // Načte hru ve stejném pořadí, jak se ukládala
+    public void nacti() throws IOException, NeplatneUlozeniException {
         try (Scanner cteni = new Scanner(new File(soubor))) {
             int den = Integer.parseInt(cteni.nextLine());
             int hodina = Integer.parseInt(cteni.nextLine());
             Klima.pocasi pocasi = Klima.pocasi.valueOf(cteni.nextLine());
-            Lokace pozice = mapa.najdiLokaci(cteni.nextLine());
+
+            String nazevLokace = cteni.nextLine();
+            Lokace pozice = null;
+            for (Lokace lokace : mapa.getMapa()) {
+                if (lokace.getNazev().equals(nazevLokace)) {
+                    pozice = lokace;
+                }
+            }
 
             Statistiky.Ukazatel[] ukazatele = Statistiky.Ukazatel.values();
             int[] hodnoty = new int[ukazatele.length];
@@ -63,14 +106,16 @@ public class SpravceUlozeni {
                 throw new NeplatneUlozeniException("Špatná lokace, hodina nebo moc předmětů.");
             }
 
-            // všechno sedí, teprve teď přepíšeme hru
+            // všechno sedí, teď se přepíše hra
             cas.nastav(den, hodina);
             klima.setPocasi(pocasi);
             mapa.setPozice(pozice);
             for (int i = 0; i < hodnoty.length; i++) {
-                statistiky.nastav(ukazatele[i], hodnoty[i]);
+                // zmen přičítá, takže přičteme rozdíl mezi uloženou a aktuální hodnotou
+                statistiky.zmen(ukazatele[i], hodnoty[i] - statistiky.get(ukazatele[i]));
             }
-            inventar.nahradPredmety(predmety);
+            inventar.getPredmety().clear();
+            inventar.getPredmety().addAll(predmety);
 
         } catch (IllegalArgumentException | NoSuchElementException e) {
             // není to číslo, neznámé počasí nebo předmět, nebo chybí řádek

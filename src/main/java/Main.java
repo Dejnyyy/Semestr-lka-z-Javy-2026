@@ -1,12 +1,8 @@
 
-import java.io.IOException;
 import java.util.Scanner;
 import java.util.HashSet;
 import java.util.Set;
 public class Main {
-
-    // sem se ukládá hra
-    private static final String SOUBOR_ULOZENI = "whiteout_save.txt";
 
     public static void main(String[] args) {
          Mapa mapa = new Mapa();
@@ -74,8 +70,7 @@ public class Main {
         }
 
         // Výběr čtyř předmětů
-        int vybrano = 0;
-        while (vybrano < 4) {
+        while (inventar.getPocetPredmetu() < 4) {
 
             System.out.print(Barvy.zelena + "\nZadej čísla předmětů: " + Barvy.reset);
 
@@ -103,21 +98,13 @@ public class Main {
                         break;
                     }
 
-                    if (vybrano >= 4) {
+                    if (inventar.getPocetPredmetu() >= 4) {
                         System.out.println("Můžeš vybrat maximálně 4 předměty.");
                         platnyVyber = false;
                         break;
                     }
 
                     inventar.pridejPredmet(vybranyPredmet);
-                    vybrano++;
-
-                    // jídlo a voda jsou po 3 kusech
-                    if (vybranyPredmet == Inventar.TypPredmetu.NOUZOVE_POTRAVINY
-                            || vybranyPredmet == Inventar.TypPredmetu.PITNA_VODA) {
-                        inventar.pridejPredmet(vybranyPredmet);
-                        inventar.pridejPredmet(vybranyPredmet);
-                    }
 
                     System.out.println("Vybral sis: " + vybranyPredmet);
 
@@ -128,9 +115,9 @@ public class Main {
                 }
             }
 
-            if (vybrano < 4) {
+            if (inventar.getPocetPredmetu() < 4) {
                 System.out.println("Aktuálně vybráno: "
-                        + vybrano + "/4");
+                        + inventar.getPocetPredmetu() + "/4");
             }
         }
 
@@ -148,9 +135,8 @@ public class Main {
         // Herní čas, začíná 1. den v 00:00
         Cas cas = new Cas();
 
-        SpravceUlozeni spravceUlozeni = new SpravceUlozeni(SOUBOR_ULOZENI);
-
-        // použití předmětů, odpočinek, spánek
+        // ukládání hry a akce hráče (použití předmětů, odpočinek, spánek)
+        SpravceUlozeni ulozeni = new SpravceUlozeni("whiteout_save.txt", cas, klima, mapa, statistiky, inventar);
         AkceHrace akce = new AkceHrace(mapa, tabor, cas, statistiky, klima, inventar);
 
         String prikaz = "";
@@ -179,33 +165,7 @@ public class Main {
                     cas.vypisCas();
                 }
 
-                case "inventar" -> {
-                    inventar.vypisInventar();
-                    System.out.print("Vyber předmět (0 = zpět): ");
-                    Inventar.TypPredmetu predmet = inventar.podleCisla(nactiCislo(ctecka));
-
-                    if (predmet != null) {
-                        System.out.print(predmet + ": 1 použít  2 odhodit  0 zpět: ");
-                        int volba = nactiCislo(ctecka);
-                        if (volba == 1 && akce.pouzij(predmet)) {
-                            cas.vypisCas();
-                        } else if (volba == 2) {
-                            akce.odhod(predmet);
-                        }
-                    }
-                }
-
-                case "odpocinek" -> {
-                    akce.odpocivej();
-                    cas.vypisCas();
-                }
-
-                case "spi" -> {
-                    System.out.print("Kolik hodin chceš spát? (1-8): ");
-                    if (akce.spi(nactiCislo(ctecka))) {
-                        cas.vypisCas();
-                    }
-                }
+                case "inventar" -> inventar.vypisInventar();
 
                 case "jdi les" -> {
                     if (mapa.jdiNaLokaci(les, inventar)) {
@@ -242,9 +202,17 @@ public class Main {
                     }
                 }
 
-                case "uloz" -> ulozHru(spravceUlozeni, ctecka, cas, klima, mapa, statistiky, inventar);
+                case "uloz" -> ulozeni.ulozHru(ctecka);
 
-                case "nacti" -> nactiHru(spravceUlozeni, cas, klima, mapa, statistiky, inventar);
+                case "nacti" -> ulozeni.nactiHru();
+
+                case "pouzij" -> akce.pouzijPredmet(ctecka);
+
+                case "odhod" -> akce.odhodPredmet(ctecka);
+
+                case "odpocinek" -> akce.odpocivej();
+
+                case "spi" -> akce.spi(ctecka);
 
                 case "konec" -> System.out.println("Končím hru...");
 
@@ -253,47 +221,5 @@ public class Main {
         }
 
         ctecka.close();
-    }
-    // Uložení hry, starou uloženou hru přepíše až po potvrzení
-    private static void ulozHru(SpravceUlozeni spravce, Scanner ctecka, Cas cas, Klima klima,
-                                Mapa mapa, Statistiky statistiky, Inventar inventar) {
-        if (spravce.existujeUlozeni()) {
-            System.out.print("Uložená hra už existuje. Přepsat? (ano/ne): ");
-            if (!ctecka.nextLine().trim().equalsIgnoreCase("ano")) {
-                System.out.println("Hra nebyla uložena.");
-                return;
-            }
-        }
-        try {
-            spravce.uloz(cas, klima, mapa, statistiky, inventar);
-            System.out.println(Barvy.zelena + "Hra uložena." + Barvy.reset);
-        } catch (IOException e) {
-            System.out.println(Barvy.cervena + "Hru se nepodařilo uložit: " + e.getMessage() + Barvy.reset);
-        }
-    }
-
-    // Načtení hry, když je soubor špatně, hra zůstane jak byla
-    private static void nactiHru(SpravceUlozeni spravce, Cas cas, Klima klima,
-                                 Mapa mapa, Statistiky statistiky, Inventar inventar) {
-        if (!spravce.existujeUlozeni()) {
-            System.out.println("Žádná uložená hra neexistuje.");
-            return;
-        }
-        try {
-            spravce.nacti(cas, klima, mapa, statistiky, inventar);
-            System.out.println(Barvy.zelena + "Hra načtena." + Barvy.reset);
-            cas.vypisCas();
-            mapa.vypisPozici();
-        } catch (IOException | NeplatneUlozeniException e) {
-            System.out.println(Barvy.cervena + "Hru nejde načíst: " + e.getMessage() + Barvy.reset);
-        }
-    }
-    // Přečte číslo z klávesnice, když to není číslo, vrátí 0 (= zpět)
-    private static int nactiCislo(Scanner ctecka) {
-        try {
-            return Integer.parseInt(ctecka.nextLine().trim());
-        } catch (NumberFormatException e) {
-            return 0;
-        }
     }
 }

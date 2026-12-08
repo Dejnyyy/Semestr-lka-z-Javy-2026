@@ -1,3 +1,6 @@
+import java.util.ArrayList;
+import java.util.Scanner;
+
 public class AkceHrace {
 
     private final Mapa mapa;
@@ -14,6 +17,30 @@ public class AkceHrace {
         this.statistiky = statistiky;
         this.klima = klima;
         this.inventar = inventar;
+    }
+
+    // Příkaz pouzij - hráč vybere předmět číslem
+    public void pouzijPredmet(Scanner ctecka) {
+        Inventar.TypPredmetu predmet = vyberPredmet(ctecka);
+        if (predmet != null && pouzij(predmet)) {
+            cas.vypisCas();
+        }
+    }
+
+    // Příkaz odhod - hráč vybere předmět číslem
+    public void odhodPredmet(Scanner ctecka) {
+        Inventar.TypPredmetu predmet = vyberPredmet(ctecka);
+        if (predmet != null) {
+            odhod(predmet);
+        }
+    }
+
+    // Příkaz spi - zeptá se, kolik hodin
+    public void spi(Scanner ctecka) {
+        System.out.print("Kolik hodin chceš spát? (1-8): ");
+        if (spi(nactiCislo(ctecka))) {
+            cas.vypisCas();
+        }
     }
 
     // Snědení, vypití nebo léčení, trvá 1 hodinu. Vrací true, když se předmět použil
@@ -35,7 +62,7 @@ public class AkceHrace {
             }
         }
 
-        if (!inventar.odeberPredmet(predmet)) {
+        if (!inventar.getPredmety().remove(predmet)) {
             System.out.println(Barvy.cervena + "Tento předmět nemáš." + Barvy.reset);
             return false;
         }
@@ -49,7 +76,7 @@ public class AkceHrace {
 
     // Odhození jednoho kusu, nestojí čas. Lano se odhodit nedá
     public boolean odhod(Inventar.TypPredmetu predmet) {
-        if (predmet == Inventar.TypPredmetu.LANO || !inventar.odeberPredmet(predmet)) {
+        if (predmet == Inventar.TypPredmetu.LANO || !inventar.getPredmety().remove(predmet)) {
             System.out.println(Barvy.cervena + "Tohle odhodit nejde." + Barvy.reset);
             return false;
         }
@@ -66,6 +93,7 @@ public class AkceHrace {
             statistiky.zmen(Statistiky.Ukazatel.PSYCHIKA, 3);
         }
         System.out.println(Barvy.zelena + "Odpočinul sis." + Barvy.reset);
+        cas.vypisCas();
     }
 
     // Spánek jen v táboře, 1 až 8 hodin, počítá se po hodinách
@@ -93,5 +121,40 @@ public class AkceHrace {
 
         System.out.println(Barvy.zelena + "Spal jsi " + hodiny + " h." + Barvy.reset);
         return true;
+    }
+
+    // Kolik kusů předmětu hráč má
+    public int pocet(Inventar.TypPredmetu predmet) {
+        return (int) inventar.getPredmety().stream().filter(p -> p == predmet).count();
+    }
+
+    // Vypíše předměty s čísly (každý jen jednou i s počtem kusů) a hráč jeden vybere
+    private Inventar.TypPredmetu vyberPredmet(Scanner ctecka) {
+        ArrayList<Inventar.TypPredmetu> druhy = new ArrayList<>();
+        for (Inventar.TypPredmetu predmet : inventar.getPredmety()) {
+            if (!druhy.contains(predmet)) {
+                druhy.add(predmet);
+            }
+        }
+
+        for (int i = 0; i < druhy.size(); i++) {
+            System.out.println((i + 1) + ". " + druhy.get(i) + " ×" + pocet(druhy.get(i)));
+        }
+        System.out.print("Číslo předmětu (0 = zpět): ");
+
+        int cislo = nactiCislo(ctecka);
+        if (cislo < 1 || cislo > druhy.size()) {
+            return null;
+        }
+        return druhy.get(cislo - 1);
+    }
+
+    // Přečte číslo z klávesnice, když to není číslo, vrátí 0
+    private int nactiCislo(Scanner ctecka) {
+        try {
+            return Integer.parseInt(ctecka.nextLine().trim());
+        } catch (NumberFormatException e) {
+            return 0;
+        }
     }
 }

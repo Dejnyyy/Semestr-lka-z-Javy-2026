@@ -15,8 +15,6 @@ class SpravceUlozeniTest {
     Path slozka;
 
     private Path soubor;
-    private SpravceUlozeni spravce;
-
     private Cas cas;
     private Klima klima;
     private Mapa mapa;
@@ -24,11 +22,11 @@ class SpravceUlozeniTest {
     private Inventar inventar;
     private Lokace tabor;
     private Lokace les;
+    private SpravceUlozeni ulozeni;
 
     @BeforeEach
     void pripravHru() {
         soubor = slozka.resolve("whiteout_save.txt");
-        spravce = new SpravceUlozeni(soubor.toString());
 
         cas = new Cas();
         klima = new Klima();
@@ -41,6 +39,8 @@ class SpravceUlozeniTest {
         les = new Lokace("B Zasněžený les", "Dřevo, lov", false);
         mapa.pridejLokaci(tabor);
         mapa.pridejLokaci(les);
+
+        ulozeni = new SpravceUlozeni(soubor.toString(), cas, klima, mapa, statistiky, inventar);
     }
 
     @Test
@@ -48,12 +48,12 @@ class SpravceUlozeniTest {
         cas.nastav(3, 14);
         klima.setPocasi(Klima.pocasi.SNĚŽENÍ);
         mapa.setPozice(les);
-        statistiky.nastav(Statistiky.Ukazatel.ZDRAVI, 64);
+        statistiky.zmen(Statistiky.Ukazatel.ZDRAVI, -36); // 100 -> 64
         inventar.pridejPredmet(Inventar.TypPredmetu.SEKERA);
         inventar.pridejPredmet(Inventar.TypPredmetu.DREVO);
         inventar.pridejPredmet(Inventar.TypPredmetu.DREVO);
 
-        spravce.uloz(cas, klima, mapa, statistiky, inventar);
+        ulozeni.uloz();
 
         // úplně nová hra a do ní načteme tu uloženou
         Cas novyCas = new Cas();
@@ -62,7 +62,7 @@ class SpravceUlozeniTest {
         Inventar novyInventar = new Inventar();
         mapa.setPozice(tabor);
 
-        spravce.nacti(novyCas, noveKlima, mapa, noveStatistiky, novyInventar);
+        new SpravceUlozeni(soubor.toString(), novyCas, noveKlima, mapa, noveStatistiky, novyInventar).nacti();
 
         assertEquals(3, novyCas.getDen());
         assertEquals(14, novyCas.getHodina());
@@ -74,7 +74,7 @@ class SpravceUlozeniTest {
 
     @Test
     void kdyzSouborNeniVyhodiSeIOException() {
-        assertThrows(IOException.class, () -> spravce.nacti(cas, klima, mapa, statistiky, inventar));
+        assertThrows(IOException.class, () -> ulozeni.nacti());
     }
 
     @Test
@@ -83,7 +83,7 @@ class SpravceUlozeniTest {
         Files.write(soubor, List.of("5", "10", "JASNO", "A Základní tábor",
                 "150", "85", "85", "75", "90", "80"));
 
-        assertThrows(NeplatneUlozeniException.class, () -> spravce.nacti(cas, klima, mapa, statistiky, inventar));
+        assertThrows(NeplatneUlozeniException.class, () -> ulozeni.nacti());
 
         assertEquals(1, cas.getDen());
         assertEquals(100, statistiky.get(Statistiky.Ukazatel.ZDRAVI));
@@ -93,7 +93,7 @@ class SpravceUlozeniTest {
     void kdyzChybiRadkyNenacteSe() throws Exception {
         Files.write(soubor, List.of("2", "5"));
 
-        assertThrows(NeplatneUlozeniException.class, () -> spravce.nacti(cas, klima, mapa, statistiky, inventar));
+        assertThrows(NeplatneUlozeniException.class, () -> ulozeni.nacti());
     }
 
     @Test
@@ -101,7 +101,7 @@ class SpravceUlozeniTest {
         Files.write(soubor, List.of("5", "10", "JASNO", "Narnie",
                 "100", "85", "85", "75", "90", "80"));
 
-        assertThrows(NeplatneUlozeniException.class, () -> spravce.nacti(cas, klima, mapa, statistiky, inventar));
+        assertThrows(NeplatneUlozeniException.class, () -> ulozeni.nacti());
         assertSame(tabor, mapa.getPozice());
     }
 }
