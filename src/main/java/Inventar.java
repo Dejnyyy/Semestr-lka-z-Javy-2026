@@ -54,6 +54,11 @@ public class Inventar {
         return predmety.contains(predmet);
     }
 
+    // Seznam předmětů (potřeba pro uložení hry a použití předmětů)
+    public ArrayList<TypPredmetu> getPredmety() {
+        return predmety;
+    }
+
     // Výpis z inventáře
     public void vypisInventar() {
 

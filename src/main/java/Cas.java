@@ -26,6 +26,12 @@ public class Cas {
         }
     }
 
+    // Nastaví čas při načtení uložené hry
+    public void nastav(int den, int hodina) {
+        this.den = den;
+        this.hodina = hodina;
+    }
+
     public int getDen() {
         return den;
     }

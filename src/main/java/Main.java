@@ -135,6 +135,10 @@ public class Main {
         // Herní čas, začíná 1. den v 00:00
         Cas cas = new Cas();
 
+        // ukládání hry a akce hráče (použití předmětů, odpočinek, spánek)
+        SpravceUlozeni ulozeni = new SpravceUlozeni("whiteout_save.txt", cas, klima, mapa, statistiky, inventar);
+        AkceHrace akce = new AkceHrace(mapa, tabor, cas, statistiky, klima, inventar);
+
         String prikaz = "";
 
         while (!prikaz.equals("konec")) {
@@ -197,6 +201,18 @@ public class Main {
                         cas.vypisCas();
                     }
                 }
+
+                case "uloz" -> ulozeni.ulozHru(ctecka);
+
+                case "nacti" -> ulozeni.nactiHru();
+
+                case "pouzij" -> akce.pouzijPredmet(ctecka);
+
+                case "odhod" -> akce.odhodPredmet(ctecka);
+
+                case "odpocinek" -> akce.odpocivej();
+
+                case "spi" -> akce.spi(ctecka);
 
                 case "konec" -> System.out.println("Končím hru...");
 
