@@ -151,7 +151,7 @@ public class Main {
 
                 case "cekej" -> {
                     System.out.println("Čekáš jednu hodinu...");
-                    cas.pridejHodiny(1);
+                    cas.pridejHodiny(1, mapa.getPozice(), statistiky);
                     cas.vypisCas();
                 }
 
@@ -159,35 +159,35 @@ public class Main {
 
                 case "jdi les" -> {
                     if (mapa.jdiNaLokaci(les, inventar)) {
-                        cas.pridejHodiny(1);
+                        cas.pridejHodiny(1, mapa.getPozice(), statistiky);
                         cas.vypisCas();
                     }
                 }
 
                 case "jdi jezero" -> {
                     if (mapa.jdiNaLokaci(jezero, inventar)) {
-                        cas.pridejHodiny(1);
+                        cas.pridejHodiny(1, mapa.getPozice(), statistiky);
                         cas.vypisCas();
                     }
                 }
 
                 case "jdi tabor" -> {
                     if (mapa.jdiNaLokaci(tabor, inventar)) {
-                        cas.pridejHodiny(1);
+                        cas.pridejHodiny(1, mapa.getPozice(), statistiky);
                         cas.vypisCas();
                     }
                 }
 
                 case "jdi jeskyne" -> {
                     if (mapa.jdiNaLokaci(jeskyne, inventar)) {
-                        cas.pridejHodiny(1);
+                        cas.pridejHodiny(1, mapa.getPozice(), statistiky);
                         cas.vypisCas();
                     }
                 }
 
                 case "jdi zajic" -> {
                     if (mapa.jdiNaLokaci(zajic, inventar)) {
-                        cas.pridejHodiny(1);
+                        cas.pridejHodiny(1, mapa.getPozice(), statistiky);
                         cas.vypisCas();
                     }
                 }

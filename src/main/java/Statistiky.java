@@ -33,7 +33,9 @@ public class Statistiky {
 
         hodnoty.put(ukazatel, novaHodnota);
     }
-
+    public boolean jeNaNule(Ukazatel ukazatel) {
+        return get(ukazatel) == 0;
+    }
 
     public void vypisStatistiky() {
         for (Ukazatel ukazatel : Ukazatel.values()) {
@@ -71,6 +73,73 @@ public class Statistiky {
             );
         }
     }
+    public boolean posunHodinu(
+            int posuncasu,
+            Lokace pozice) {
+        for (int i = 0; i < posuncasu; i++) {
 
+            // ještě je potřeba vytvořit aktivity podle kterých se budou měnit statistiky
+
+            // 1. Pasivní úbytek
+            zmen(Ukazatel.SYTOST, -2);
+            zmen(Ukazatel.VODA, -2);
+
+
+            if (pozice.getNazev() != "Tabor") {
+                zmen(Ukazatel.PSYCHIKA, -1);
+            }
+
+            // 2. Penalizace psychiky
+            if (get(Ukazatel.SYTOST) <= 20) {
+                zmen(Ukazatel.PSYCHIKA, -1);
+            }
+
+            if (get(Ukazatel.TEPLOTA) <= 20) {
+                zmen(Ukazatel.PSYCHIKA, -1);
+            }
+
+            if (get(Ukazatel.ENERGIE) <= 20) {
+                zmen(Ukazatel.PSYCHIKA, -1);
+            }
+
+            // 3. Poškození zdraví
+            int poskozeni = 0;
+
+            if (jeNaNule(Ukazatel.SYTOST)) {
+                poskozeni += 3;
+            }
+
+            if (jeNaNule(Ukazatel.VODA)) {
+                poskozeni += 4;
+            }
+
+            if (jeNaNule(Ukazatel.TEPLOTA)) {
+                poskozeni += 4;
+            }
+
+            if (jeNaNule(Ukazatel.ENERGIE)) {
+                poskozeni += 2;
+            }
+
+            if (jeNaNule(Ukazatel.PSYCHIKA)) {
+                poskozeni += 1;
+            }
+
+            // Potřeba dodat až bude přidán spánek = Regenerace během spánku
+
+
+            // 5. Vyhodnocení zdraví
+            if (poskozeni > 0) {
+                zmen(Ukazatel.ZDRAVI, -poskozeni);
+
+                if (jeNaNule(Ukazatel.ZDRAVI)) {
+                    return false;
+                }
+            }
+
+            i++;
+        }
+        return true;
+    }
 }
 

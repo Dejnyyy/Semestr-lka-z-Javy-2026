@@ -10,9 +10,9 @@ public class Cas {
     }
 
     // Posune čas o zadaný počet hodin
-    public void pridejHodiny(int pocet) {
+    public void pridejHodiny(int pocet, Lokace pozice, Statistiky statistiky) {
         hodina = hodina + pocet;
-
+        statistiky.posunHodinu(pocet, pozice);
         // Když hodiny přetečou přes půlnoc, začne nový den
         if (hodina >= 24) {
             hodina = hodina - 24;
