@@ -34,4 +34,47 @@ public class Barvy {
     public static final String pozadi_fialova = "\u001B[45m";
     public static final String pozadi_azurova = "\u001B[46m";
     public static final String pozadi_bila = "\u001B[47m";
+
+    public static String barvaPodleHodnoty(int hodnota) {
+        if (hodnota < 20) {
+            return cervena;
+        } else if (hodnota < 40) {
+            return jasna_cervena;
+        } else if (hodnota < 60) {
+            return zluta;
+        } else if (hodnota < 80) {
+            return jasna_zelena;
+        } else {
+            return zelena;
+        }
+    }
+    public static String barvaTeploty(int hodnota) {
+        hodnota = Math.max(0, Math.min(100, hodnota));
+
+        int red;
+        int green;
+        int blue;
+
+        // 0 = modrá, 100 = červená
+        red = (int) (255 * (hodnota / 100.0));
+        blue = 255 - red;
+        green = 0;
+
+        return String.format("\u001B[38;2;%d;%d;%dm",
+                red, green, blue);
+    }
+
+    public static String progressBar(int hodnota, String barva) {
+        int delka = 20;
+
+        hodnota = Math.clamp(hodnota, 0, 100);
+
+        int vyplneno = hodnota * delka / 100;
+
+        return barva
+                + "█".repeat(vyplneno)
+                + "\u001B[90m"
+                + "░".repeat(delka - vyplneno)
+                + reset;
+    }
 }

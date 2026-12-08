@@ -7,7 +7,10 @@ public class Main {
     public static void main(String[] args) {
          Mapa mapa = new Mapa();
 
-// Vytvoření lokací
+         // Vytvoření statistik
+        Statistiky statistiky = new Statistiky();
+
+        // Vytvoření lokací
         Lokace tabor = new Lokace("A Základní tábor", "Oheň, sklad, spánek", false);
         Lokace les = new Lokace("B Zasněžený les", "Dřevo, lov", false);
         Lokace jezero = new Lokace("C Zamrzlé jezero", "Voda, ryby", false);
@@ -143,6 +146,7 @@ public class Main {
                 case "stav" -> {
                     cas.vypisCas();
                     mapa.vypisPozici();
+                    statistiky.vypisStatistiky();
                 }
 
                 case "cekej" -> {
