@@ -32,3 +32,6 @@ bin/
 .idea/workspace.xml
 .idea/shelf/
 target/
+
+### Uložená hra ###
+whiteout_save.txt

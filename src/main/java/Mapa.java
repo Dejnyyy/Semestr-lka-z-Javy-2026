@@ -104,6 +104,16 @@ public class Mapa {
         }
     }
 
+    // Najde lokaci podle názvu, když neexistuje vrátí null (potřeba při načtení hry)
+    public Lokace najdiLokaci(String nazev) {
+        for (Lokace lokace : mapa) {
+            if (lokace.getNazev().equals(nazev)) {
+                return lokace;
+            }
+        }
+        return null;
+    }
+
     public void vypisPozici() {
         System.out.println("Tvoje aktuální pozice: " + pozice.getNazev());
     }
