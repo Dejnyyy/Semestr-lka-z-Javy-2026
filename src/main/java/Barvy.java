@@ -26,6 +26,7 @@ public class Barvy {
     public static final String inverzni = "\u001B[7m";
     public static final String skryte = "\u001B[8m";
     public static final String preskrtnute = "\u001B[9m";
+    public static final String inverzni_blikani = "\u001B[5;7m";
 
     public static final String pozadi_cervena = "\u001B[41m";
     public static final String pozadi_zelena = "\u001B[42m";
@@ -76,5 +77,13 @@ public class Barvy {
                 + "\u001B[90m"
                 + "░".repeat(delka - vyplneno)
                 + reset;
+    }
+
+    public static String barvaKritickehoStavu(int hodnota, int kritickaHodnota) {
+        if (hodnota <= kritickaHodnota) {
+            return inverzni_blikani + cervena;
+        }
+
+        return barvaPodleHodnoty(hodnota);
     }
 }

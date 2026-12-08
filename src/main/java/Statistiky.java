@@ -34,10 +34,16 @@ public class Statistiky {
         hodnoty.put(ukazatel, novaHodnota);
     }
 
+
     public void vypisStatistiky() {
         for (Ukazatel ukazatel : Ukazatel.values()) {
 
             int hodnota = get(ukazatel);
+
+            boolean kritickyStav = switch (ukazatel) {
+                case ZDRAVI, VODA -> hodnota == 0;
+                case SYTOST, TEPLOTA, ENERGIE, PSYCHIKA -> hodnota <= 20;
+            };
 
             String barva;
 
@@ -47,12 +53,24 @@ public class Statistiky {
                 barva = Barvy.barvaPodleHodnoty(hodnota);
             }
 
+            String efekt = "";
+
+            if (kritickyStav) {
+                efekt = Barvy.inverzni_blikani + Barvy.cervena;
+            }
+
             System.out.println(
-                    ukazatel + ": "
+                    efekt + Barvy.cervena
+                            + ukazatel + ": "
+                            + Barvy.reset
                             + Barvy.progressBar(hodnota, barva)
-                            + " " + barva + hodnota + "/100"
+                            + " "
+                            + efekt + Barvy.cervena
+                            + hodnota + "/100"
                             + Barvy.reset
             );
         }
     }
+
 }
+
