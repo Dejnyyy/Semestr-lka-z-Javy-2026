@@ -11,6 +11,7 @@ public class SpravceUlozeni {
     private final Mapa mapa;
     private final Statistiky statistiky;
     private final Inventar inventar;
+    private Ohen ohen;
 
     public SpravceUlozeni(String soubor, Cas cas, Klima klima, Mapa mapa, Statistiky statistiky, Inventar inventar) {
         this.soubor = soubor;
@@ -19,6 +20,11 @@ public class SpravceUlozeni {
         this.mapa = mapa;
         this.statistiky = statistiky;
         this.inventar = inventar;
+    }
+
+    // oheň dostanu z Main
+    public void setOhen(Ohen ohen) {
+        this.ohen = ohen;
     }
 
     // Příkaz uloz, starou uloženou hru přepíše až po potvrzení
@@ -70,6 +76,11 @@ public class SpravceUlozeni {
             for (Inventar.TypPredmetu predmet : inventar.getPredmety()) {
                 zapis.println(predmet);
             }
+
+            // oheň na konec: palivo a kolik zbývá zapalovači
+            if (ohen != null) {
+                zapis.println("OHEN " + ohen.getPalivo() + " " + ohen.getZapalovac());
+            }
         }
     }
 
@@ -98,12 +109,24 @@ public class SpravceUlozeni {
             }
 
             ArrayList<Inventar.TypPredmetu> predmety = new ArrayList<>();
+            int palivo = 0;
+            int zapalovac = 8;
             while (cteni.hasNextLine()) {
-                predmety.add(Inventar.TypPredmetu.valueOf(cteni.nextLine()));
+                String radek = cteni.nextLine();
+                if (radek.startsWith("OHEN ")) {
+                    String[] cisla = radek.split(" ");
+                    palivo = Integer.parseInt(cisla[1]);
+                    zapalovac = Integer.parseInt(cisla[2]);
+                } else {
+                    predmety.add(Inventar.TypPredmetu.valueOf(radek));
+                }
             }
 
             if (pozice == null || hodina < 0 || hodina > 23 || predmety.size() > 16) {
                 throw new NeplatneUlozeniException("Špatná lokace, hodina nebo moc předmětů.");
+            }
+            if (palivo < 0 || palivo > 24 || zapalovac < 0 || zapalovac > 8) {
+                throw new NeplatneUlozeniException("Špatný stav ohně.");
             }
 
             // všechno sedí, teď se přepíše hra
@@ -116,8 +139,11 @@ public class SpravceUlozeni {
             }
             inventar.getPredmety().clear();
             inventar.getPredmety().addAll(predmety);
+            if (ohen != null) {
+                ohen.nastav(palivo, zapalovac);
+            }
 
-        } catch (IllegalArgumentException | NoSuchElementException e) {
+        } catch (IllegalArgumentException | NoSuchElementException | ArrayIndexOutOfBoundsException e) {
             // není to číslo, neznámé počasí nebo předmět, nebo chybí řádek
             throw new NeplatneUlozeniException("Soubor je poškozený.");
         }

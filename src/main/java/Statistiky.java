@@ -13,6 +13,13 @@ public class Statistiky {
 
     private final Map<Ukazatel, Integer> hodnoty = new EnumMap<>(Ukazatel.class);
 
+    // teplo od ohně a deky (třída Svet)
+    private Svet svet;
+
+    public void setSvet(Svet svet) {
+        this.svet = svet;
+    }
+
     public Statistiky() {
         hodnoty.put(Ukazatel.ZDRAVI, 100);
         hodnoty.put(Ukazatel.SYTOST, 85);
@@ -107,6 +114,10 @@ public class Statistiky {
                 zmen(Ukazatel.ENERGIE, -2);
             } else if (klima.getPocasi() == Klima.pocasi.BOUŘE) {
                 zmen(Ukazatel.ENERGIE, -3);
+            }
+
+            if (svet != null) {
+                svet.teplo(this, pozice);
             }
 
             // 2. Penalizace psychiky

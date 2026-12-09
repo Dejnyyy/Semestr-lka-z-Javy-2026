@@ -1,4 +1,5 @@
 import java.util.ArrayList;
+import java.util.Random;
 import java.util.Scanner;
 
 public class AkceHrace {
@@ -9,6 +10,8 @@ public class AkceHrace {
     private final Statistiky statistiky;
     private final Klima klima;
     private final Inventar inventar;
+    private final Random random = new Random();
+    private Ohen ohen;
 
     public AkceHrace(Mapa mapa, Lokace tabor, Cas cas, Statistiky statistiky, Klima klima, Inventar inventar) {
         this.mapa = mapa;
@@ -19,8 +22,12 @@ public class AkceHrace {
         this.inventar = inventar;
     }
 
-    // Příkaz pouzij - hráč vybere předmět číslem
+    // oheň dostanu z Main, kvůli spánku u ohně
+    public void setOhen(Ohen ohen) {
+        this.ohen = ohen;
+    }
 
+    // Příkaz pouzij - hráč vybere předmět číslem
     public boolean pouzijPredmet(Scanner ctecka) {
         Inventar.TypPredmetu predmet = vyberPredmet(ctecka);
 
@@ -79,13 +86,18 @@ public class AkceHrace {
         }
 
         // předmět zmizí hned, účinek je až po hodině
-        // předmět zmizí hned, účinek je až po hodině
         if (!cas.pridejHodiny(1, mapa.getPozice(), statistiky, klima)) {
             return false;
         }
 
         statistiky.zmen(ukazatel, kolik);
         System.out.println(Barvy.zelena + "Použil jsi " + predmet + ": " + ukazatel + " +" + kolik + Barvy.reset);
+
+        // syrové maso: 25 % že mi bude zle
+        if (predmet == Inventar.TypPredmetu.SYROVA_POTRAVA && random.nextInt(100) < 25) {
+            statistiky.zmen(Statistiky.Ukazatel.ZDRAVI, -8);
+            System.out.println(Barvy.cervena + "Je ti zle ze syrového masa. ZDRAVI -8" + Barvy.reset);
+        }
         return true;
     }
 
@@ -132,15 +144,12 @@ public class AkceHrace {
             if (!cas.pridejHodiny(1, tabor, statistiky, klima)) {
                 return false;
             }
-            // dobrý spánek jen se spacákem, v teple a s dobrou psychikou (oheň ve hře zatím není)
-            if (spacak && statistiky.get(Statistiky.Ukazatel.TEPLOTA) >= 40
-                    && statistiky.get(Statistiky.Ukazatel.PSYCHIKA) >= 30) {
-                statistiky.zmen(Statistiky.Ukazatel.ENERGIE, 10);
-                statistiky.zmen(Statistiky.Ukazatel.PSYCHIKA, 2);
-            } else {
-                statistiky.zmen(Statistiky.Ukazatel.ENERGIE, spacak ? 6 : 4);
-                statistiky.zmen(Statistiky.Ukazatel.PSYCHIKA, -1);
-            }
+            // dobrý spánek u ohně nebo ve spacáku, v teple a s dobrou psychikou, spacák dá +2 navíc
+            boolean uOhne = ohen != null && ohen.hori();
+            boolean dobry = (spacak || uOhne) && statistiky.get(Statistiky.Ukazatel.TEPLOTA) >= 40
+                    && statistiky.get(Statistiky.Ukazatel.PSYCHIKA) >= 30;
+            statistiky.zmen(Statistiky.Ukazatel.ENERGIE, (dobry ? 8 : 4) + (spacak ? 2 : 0));
+            statistiky.zmen(Statistiky.Ukazatel.PSYCHIKA, dobry ? 2 : -1);
         }
 
         System.out.println(Barvy.zelena + "Spal jsi " + hodiny + " h." + Barvy.reset);
