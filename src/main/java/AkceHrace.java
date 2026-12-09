@@ -20,12 +20,17 @@ public class AkceHrace {
     }
 
     // Příkaz pouzij - hráč vybere předmět číslem
-    public void pouzijPredmet(Scanner ctecka) {
+
+    public boolean pouzijPredmet(Scanner ctecka) {
         Inventar.TypPredmetu predmet = vyberPredmet(ctecka);
+
         if (predmet != null && pouzij(predmet)) {
             cas.vypisCas();
         }
+
+        return statistiky.get(Statistiky.Ukazatel.ZDRAVI) > 0;
     }
+
 
     // Příkaz odhod - hráč vybere předmět číslem
     public void odhodPredmet(Scanner ctecka) {
@@ -35,15 +40,21 @@ public class AkceHrace {
         }
     }
 
-    // Příkaz spi - zeptá se, kolik hodin
-    public void spi(Scanner ctecka) {
+    // Ptá se kolik hodin by si chtěl spinkat :)
+    public boolean spi(Scanner ctecka) {
         System.out.print("Kolik hodin chceš spát? (1-8): ");
-        if (spi(nactiCislo(ctecka))) {
+
+        spi(nactiCislo(ctecka));
+
+        if (statistiky.get(Statistiky.Ukazatel.ZDRAVI) > 0) {
             cas.vypisCas();
+            return true;
         }
+
+        return false;
     }
 
-    // Snědení, vypití nebo léčení, trvá 1 hodinu. Vrací true, když se předmět použil
+
     public boolean pouzij(Inventar.TypPredmetu predmet) {
         Statistiky.Ukazatel ukazatel;
         int kolik;
@@ -68,7 +79,11 @@ public class AkceHrace {
         }
 
         // předmět zmizí hned, účinek je až po hodině
-        cas.pridejHodiny(1, mapa.getPozice(), statistiky, klima);
+        // předmět zmizí hned, účinek je až po hodině
+        if (!cas.pridejHodiny(1, mapa.getPozice(), statistiky, klima)) {
+            return false;
+        }
+
         statistiky.zmen(ukazatel, kolik);
         System.out.println(Barvy.zelena + "Použil jsi " + predmet + ": " + ukazatel + " +" + kolik + Barvy.reset);
         return true;
@@ -85,16 +100,24 @@ public class AkceHrace {
     }
 
     // Odpočinek 1 hodinu, v táboře se navíc zlepší psychika
-    public void odpocivej() {
-        cas.pridejHodiny(1, mapa.getPozice(), statistiky, klima);
+
+    public boolean odpocivej() {
+        if (!cas.pridejHodiny(1, mapa.getPozice(), statistiky, klima)) {
+            return false;
+        }
+
         statistiky.zmen(Statistiky.Ukazatel.ENERGIE, 5);
 
         if (mapa.getPozice() == tabor) {
             statistiky.zmen(Statistiky.Ukazatel.PSYCHIKA, 3);
         }
+
         System.out.println(Barvy.zelena + "Odpočinul sis." + Barvy.reset);
         cas.vypisCas();
+
+        return true;
     }
+
 
     // Spánek jen v táboře, 1 až 8 hodin, počítá se po hodinách
     public boolean spi(int hodiny) {
@@ -106,8 +129,9 @@ public class AkceHrace {
         boolean spacak = inventar.obsahujePredmet(Inventar.TypPredmetu.SPACI_PYTEL);
 
         for (int i = 0; i < hodiny; i++) {
-            cas.pridejHodiny(1, tabor, statistiky, klima);
-
+            if (!cas.pridejHodiny(1, tabor, statistiky, klima)) {
+                return false;
+            }
             // dobrý spánek jen se spacákem, v teple a s dobrou psychikou (oheň ve hře zatím není)
             if (spacak && statistiky.get(Statistiky.Ukazatel.TEPLOTA) >= 40
                     && statistiky.get(Statistiky.Ukazatel.PSYCHIKA) >= 30) {

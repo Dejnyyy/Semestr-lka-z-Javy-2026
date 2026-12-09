@@ -1,7 +1,5 @@
 
 import java.util.Scanner;
-import java.util.HashSet;
-import java.util.Set;
 public class Main {
 
     public static void main(String[] args) {
@@ -143,8 +141,40 @@ public class Main {
 
         while (!prikaz.equals("konec")) {
 
+            if (cas.jeVyhra()) {
+
+                System.out.println("\n================================");
+                System.out.println("          VYHRÁL JSI!");
+                System.out.println("================================");
+                System.out.println("Přežil jsi 10 dní v divočině.");
+                System.out.println("\n1. Ukončit hru");
+                System.out.println("2. Pokračovat ve volném režimu");
+
+                System.out.print("\nVyber možnost: ");
+
+                String volba = ctecka.nextLine().trim();
+
+                if (volba.equals("1")) {
+                    prikaz = "konec";
+                    continue;
+                } else if (volba.equals("2")) {
+                    cas.pokracujPoVyhre();
+
+                    System.out.println(
+                            Barvy.zelena
+                                    + "\nPokračuješ ve volném režimu."
+                                    + Barvy.reset
+                    );
+
+                } else {
+                    System.out.println("Neplatná volba.");
+                    continue;
+                }
+            }
+
             System.out.print("\nZadej příkaz: ");
             prikaz = ctecka.nextLine().trim().toLowerCase();
+
 
             switch (prikaz) {
 
@@ -161,44 +191,51 @@ public class Main {
 
                 case "cekej" -> {
                     System.out.println("Čekáš jednu hodinu...");
-                    cas.pridejHodiny(1, mapa.getPozice(), statistiky, klima);
-                    cas.vypisCas();
+
+                    if (!posunCas(cas, mapa, statistiky, klima)) {
+                        prikaz = "konec";
+                    }
                 }
 
                 case "inventar" -> inventar.vypisInventar();
 
                 case "jdi les" -> {
                     if (mapa.jdiNaLokaci(les, inventar)) {
-                        cas.pridejHodiny(1, mapa.getPozice(), statistiky, klima);
-                        cas.vypisCas();
+                        if (!posunCas(cas, mapa, statistiky, klima)) {
+                            prikaz = "konec";
+                        }
                     }
                 }
 
                 case "jdi jezero" -> {
                     if (mapa.jdiNaLokaci(jezero, inventar)) {
-                        cas.pridejHodiny(1, mapa.getPozice(), statistiky, klima);
-                        cas.vypisCas();
+                        if (!posunCas(cas, mapa, statistiky, klima)) {
+                            prikaz = "konec";
+                        }
                     }
                 }
 
                 case "jdi tabor" -> {
                     if (mapa.jdiNaLokaci(tabor, inventar)) {
-                        cas.pridejHodiny(1, mapa.getPozice(), statistiky, klima);
-                        cas.vypisCas();
+                        if (!posunCas(cas, mapa, statistiky, klima)) {
+                            prikaz = "konec";
+                        }
                     }
                 }
 
                 case "jdi jeskyne" -> {
                     if (mapa.jdiNaLokaci(jeskyne, inventar)) {
-                        cas.pridejHodiny(1, mapa.getPozice(), statistiky, klima);
-                        cas.vypisCas();
+                        if (!posunCas(cas, mapa, statistiky, klima)) {
+                            prikaz = "konec";
+                        }
                     }
                 }
 
                 case "jdi zajic" -> {
                     if (mapa.jdiNaLokaci(zajic, inventar)) {
-                        cas.pridejHodiny(1, mapa.getPozice(), statistiky, klima);
-                        cas.vypisCas();
+                        if (!posunCas(cas, mapa, statistiky, klima)) {
+                            prikaz = "konec";
+                        }
                     }
                 }
 
@@ -206,20 +243,60 @@ public class Main {
 
                 case "nacti" -> ulozeni.nactiHru();
 
-                case "pouzij" -> akce.pouzijPredmet(ctecka);
+                case "pouzij" -> {
+                    if (!akce.pouzijPredmet(ctecka)) {
+                        prikaz = "konec";
+                    }
+                }
 
                 case "odhod" -> akce.odhodPredmet(ctecka);
 
-                case "odpocinek" -> akce.odpocivej();
+                case "odpocinek" -> {
+                    if (!akce.odpocivej()) {
+                        prikaz = "konec";
+                    }
+                }
 
-                case "spi" -> akce.spi(ctecka);
+                case "spi" -> {
+                    if (!akce.spi(ctecka)) {
+                        prikaz = "konec";
+                    }
+                }
 
                 case "konec" -> System.out.println("Končím hru...");
 
-                default -> System.out.println("Neznámý příkaz. Zadej ''napoveda''.");
+                default -> System.out.println("Neznámý příkaz. Zadej 'napoveda'.");
             }
+
         }
 
         ctecka.close();
     }
+
+    private static boolean posunCas(
+            Cas cas,
+            Mapa mapa,
+            Statistiky statistiky,
+            Klima klima) {
+
+        boolean prezil = cas.pridejHodiny(
+                1,
+                mapa.getPozice(),
+                statistiky,
+                klima
+        );
+
+        if (!prezil) {
+            System.out.println(
+                    Barvy.cervena + Barvy.thicc
+                            + "\nZEMŘEL JSI."
+                            + Barvy.reset
+            );
+        } else {
+            cas.vypisCas();
+        }
+
+        return prezil;
+    }
+
 }

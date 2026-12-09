@@ -86,7 +86,7 @@ public class Statistiky {
             zmen(Ukazatel.VODA, -2);
 
 
-            if (pozice.getNazev() != "Tabor") {
+            if (!pozice.getNazev().equals("A Základní tábor")) {
                 zmen(Ukazatel.PSYCHIKA, -1);
             }
 
@@ -156,8 +156,6 @@ public class Statistiky {
                     return false;
                 }
             }
-
-            i++;
         }
         return true;
     }
