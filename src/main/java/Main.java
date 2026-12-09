@@ -1,4 +1,5 @@
 
+import java.util.Random;
 import java.util.Scanner;
 public class Main {
 
@@ -137,6 +138,14 @@ public class Main {
         SpravceUlozeni ulozeni = new SpravceUlozeni("whiteout_save.txt", cas, klima, mapa, statistiky, inventar);
         AkceHrace akce = new AkceHrace(mapa, tabor, cas, statistiky, klima, inventar);
 
+        // akce s předměty (oheň, dřevo, voda, lov, jídlo)
+        Ohen ohen = new Ohen(cas, klima);
+        Svet svet = new Svet(cas, statistiky, klima, mapa, inventar, ohen, new Random());
+        MenuAkci menuAkci = new MenuAkci(svet, tabor, les, jezero);
+        statistiky.setSvet(svet);
+        akce.setOhen(ohen);
+        ulozeni.setOhen(ohen);
+
         String prikaz = "";
 
         while (!prikaz.equals("konec")) {
@@ -198,6 +207,8 @@ public class Main {
                 }
 
                 case "inventar" -> inventar.vypisInventar();
+
+                case "akce" -> menuAkci.vypis();
 
                 case "jdi les" -> {
                     if (mapa.jdiNaLokaci(les, inventar)) {
@@ -265,7 +276,16 @@ public class Main {
 
                 case "konec" -> System.out.println("Končím hru...");
 
-                default -> System.out.println("Neznámý příkaz. Zadej 'napoveda'.");
+                default -> {
+                    // číslo = akce v lokaci
+                    if (prikaz.matches("\\d+")) {
+                        if (!menuAkci.proved(Integer.parseInt(prikaz), ctecka)) {
+                            prikaz = "konec";
+                        }
+                    } else {
+                        System.out.println("Neznámý příkaz. Zadej 'napoveda'.");
+                    }
+                }
             }
 
         }
