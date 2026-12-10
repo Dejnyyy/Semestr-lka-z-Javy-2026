@@ -18,7 +18,7 @@ public class Main {
         Lokace tabor = new Lokace("A Základní tábor", "Oheň, přiložit, převařit vodu, uvařit jidlo", false);
         Lokace les = new Lokace("B Zasněžený les", "Dřevo, lov", false);
         Lokace jezero = new Lokace("C Zamrzlé jezero", "Voda, ryby", false);
-        Lokace jeskyne = new Lokace("D Jeskyně", "2 náhodné předměty denně", true);
+        Lokace jeskyne = new Lokace("D Jeskyně", "Temná jeskyně plná zásob a nebezpečí.", true);
         Lokace zajic = new Lokace("E Zajíc", "Rozhovor, otázka o lano", false);
 
 // Přidá to lokace do mapy
@@ -136,7 +136,7 @@ public class Main {
         // akce s předměty (oheň, dřevo, voda, lov, jídlo)
         Ohen ohen = new Ohen(cas, klima);
         Svet svet = new Svet(cas, statistiky, klima, mapa, inventar, ohen, new Random());
-        MenuAkci menuAkci = new MenuAkci(svet, tabor, les, jezero);
+        MenuAkci menuAkci = new MenuAkci(svet, tabor, les, jezero, zajic);
         statistiky.setSvet(svet);
         akce.setOhen(ohen);
         ulozeni.setOhen(ohen);
@@ -148,7 +148,7 @@ public class Main {
             if (cas.jeVyhra()) {
 
                 System.out.println("\n================================");
-                System.out.println("          VYHRÁL JSI!");
+                System.out.println("          VYHRÁL JSI1 2 3 !");
                 System.out.println("================================");
                 System.out.println("Přežil jsi 10 dní v divočině.");
                 System.out.println("\n1. Ukončit hru");

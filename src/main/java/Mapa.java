@@ -70,8 +70,6 @@ public class Mapa {
         return true;
     }
 
-    // Výpis všech lokací
-    // Výpis mapy a propojení lokací
     public void vypisMapu() {
 
         System.out.println("\n========== MAPA ==========");
