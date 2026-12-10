@@ -129,6 +129,9 @@ public class Main {
         // Herní čas, začíná 1. den v 00:00
         Cas cas = new Cas();
 
+        // pošleme hru do okna, ať levý panel může kreslit (v konzoli se nic nestane)
+        Okno.nastavHru(mapa, cas, statistiky, klima);
+
         // ukládání hry a akce hráče (použití předmětů, odpočinek, spánek)
         SpravceUlozeni ulozeni = new SpravceUlozeni("whiteout_save.txt", cas, klima, mapa, statistiky, inventar);
         AkceHrace akce = new AkceHrace(mapa, tabor, cas, statistiky, klima, inventar);
