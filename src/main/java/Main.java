@@ -144,6 +144,10 @@ public class Main {
         akce.setOhen(ohen);
         ulozeni.setOhen(ohen);
 
+        // sklad v táboře
+        Sklad sklad = new Sklad(svet);
+        ulozeni.setSklad(sklad);
+
         String prikaz = "";
 
         while (!prikaz.equals("konec")) {
@@ -207,6 +211,8 @@ public class Main {
                 case "inventar" -> inventar.vypisInventar();
 
                 case "akce" -> menuAkci.vypis();
+
+                case "sklad" -> sklad.otevri(ctecka);
 
                 case "jdi les" -> {
                     if (mapa.jdiNaLokaci(les, inventar)) {
