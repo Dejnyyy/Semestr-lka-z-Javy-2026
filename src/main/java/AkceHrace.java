@@ -53,12 +53,17 @@ public class AkceHrace {
 
         spi(nactiCislo(ctecka));
 
-        if (statistiky.get(Statistiky.Ukazatel.ZDRAVI) > 0) {
-            cas.vypisCas();
-            return true;
+        if (statistiky.get(Statistiky.Ukazatel.ZDRAVI) <= 0) {
+            System.out.println(
+                    Barvy.cervena + Barvy.thicc
+                            + "\nZEMŘEL JSI."
+                            + Barvy.reset
+            );
+            return false;
         }
 
-        return false;
+        cas.vypisCas();
+        return true;
     }
 
 
