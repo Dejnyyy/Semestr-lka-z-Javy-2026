@@ -51,19 +51,47 @@ public class ProhledaniJeskyne extends CasovaAkce {
 
         vybrane.clear();
 
-        // vybíráme 2x, vybraný předmět z nabídky zmizí
-        for (int kolo = 1; kolo <= 2 && !nabidka.isEmpty(); kolo++) {
+        // ptáme se, dokud hráč nevybere 2 předměty (jde napsat "1 2" najednou nebo po jednom)
+        while (vybrane.size() < 2 && !nabidka.isEmpty()) {
             System.out.println("\nV jeskyni leží zásoby z trosek:");
             for (int i = 0; i < nabidka.size(); i++) {
                 System.out.println((i + 1) + ". " + nabidka.get(i));
             }
 
-            int cislo = zeptejSe(ctecka, "Vyber " + kolo + ". předmět", nabidka.size());
-            if (cislo == 0) {
-                return false;
+            System.out.print("Vyber ještě " + (2 - vybrane.size()) + " (čísla odděl mezerou, 0 = odejít): ");
+            String[] cisla = ctecka.nextLine().trim().split("\\s+");
+
+            // předměty z tohohle řádku, z nabídky je odebereme až potom (ať nesedí čísla vedle)
+            ArrayList<Inventar.TypPredmetu> zRadku = new ArrayList<>();
+
+            for (String text : cisla) {
+                int cislo;
+                try {
+                    cislo = Integer.parseInt(text);
+                } catch (NumberFormatException e) {
+                    System.out.println("Neplatná volba: " + text);
+                    continue;
+                }
+
+                if (cislo == 0) {
+                    return false;
+                }
+
+                if (cislo < 1 || cislo > nabidka.size()) {
+                    System.out.println("Neplatná volba: " + text);
+                    continue;
+                }
+
+                Inventar.TypPredmetu predmet = nabidka.get(cislo - 1);
+                if (!zRadku.contains(predmet) && vybrane.size() + zRadku.size() < 2) {
+                    zRadku.add(predmet);
+                }
             }
 
-            vybrane.add(nabidka.remove(cislo - 1));
+            for (Inventar.TypPredmetu predmet : zRadku) {
+                vybrane.add(predmet);
+                nabidka.remove(predmet);
+            }
         }
 
         return !vybrane.isEmpty();
