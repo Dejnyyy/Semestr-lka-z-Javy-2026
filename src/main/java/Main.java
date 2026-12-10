@@ -15,7 +15,7 @@ public class Main {
 
 
         // Vytvoření lokací
-        Lokace tabor = new Lokace("A Základní tábor", "Oheň, sklad, spánek", false);
+        Lokace tabor = new Lokace("A Základní tábor", "Oheň, přiložit, převařit vodu, uvařit jidlo", false);
         Lokace les = new Lokace("B Zasněžený les", "Dřevo, lov", false);
         Lokace jezero = new Lokace("C Zamrzlé jezero", "Voda, ryby", false);
         Lokace jeskyne = new Lokace("D Jeskyně", "2 náhodné předměty denně", true);
