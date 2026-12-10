@@ -153,7 +153,7 @@ public class AkceHrace {
             boolean uOhne = ohen != null && ohen.hori();
             boolean dobry = (spacak || uOhne) && statistiky.get(Statistiky.Ukazatel.TEPLOTA) >= 40
                     && statistiky.get(Statistiky.Ukazatel.PSYCHIKA) >= 30;
-            statistiky.zmen(Statistiky.Ukazatel.ENERGIE, (dobry ? 8 : 4) + (spacak ? 2 : 0));
+            statistiky.zmen(Statistiky.Ukazatel.ENERGIE, (dobry ? 12 : 8) + (spacak ? 4 : 2));
             statistiky.zmen(Statistiky.Ukazatel.PSYCHIKA, dobry ? 2 : -1);
         }
 
