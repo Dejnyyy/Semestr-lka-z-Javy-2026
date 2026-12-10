@@ -1,4 +1,5 @@
 
+import java.util.ArrayList;
 import java.util.Random;
 import java.util.Scanner;
 public class Main {
@@ -64,12 +65,21 @@ public class Main {
         System.out.println(Barvy.zelena + "\nVyber si 4 předměty pro přežití." + Barvy.reset);
         System.out.println("\nČísla odděl mezerou.");
 
-        for (int i = 0; i < nabidka.length; i++) {
-            System.out.println(Barvy.thicc + (i + 1) + ". " + nabidka[i] + Barvy.reset);
-        }
-
         // Výběr čtyř předmětů
         while (inventar.getPocetPredmetu() < 4) {
+
+            // při každém pokusu se znovu vypíše nabídka, co už máš a kolik
+            System.out.println("\n------------------------------");
+            System.out.println("Vybráno: " + inventar.getPocetPredmetu() + "/4");
+            System.out.println("------------------------------");
+
+            for (int i = 0; i < nabidka.length; i++) {
+                if (inventar.obsahujePredmet(nabidka[i])) {
+                    System.out.println(Barvy.zelena + "[x] " + (i + 1) + ". " + nabidka[i] + " (vybráno)" + Barvy.reset);
+                } else {
+                    System.out.println(Barvy.thicc + "[ ] " + (i + 1) + ". " + nabidka[i] + Barvy.reset);
+                }
+            }
 
             System.out.print(Barvy.zelena + "\nZadej čísla předmětů: " + Barvy.reset);
 
@@ -77,46 +87,52 @@ public class Main {
 
             boolean platnyVyber = true;
 
+            // 1. krok: nejdřív zkontrolujeme celý vstup, nic se zatím nepřidává
+            ArrayList<Inventar.TypPredmetu> noveVybery = new ArrayList<>();
+
             for (String cislo : vybery) {
 
+                int vyber;
+
                 try {
-
-                    int vyber = Integer.parseInt(cislo);
-
-                    if (vyber < 1 || vyber > nabidka.length) {
-                        System.out.println("Neplatná volba: " + cislo);
-                        platnyVyber = false;
-                        break;
-                    }
-
-                    Inventar.TypPredmetu vybranyPredmet = nabidka[vyber - 1];
-
-                    if (inventar.obsahujePredmet(vybranyPredmet)) {
-                        System.out.println("Tento předmět už máš vybraný: " + vybranyPredmet);
-                        platnyVyber = false;
-                        break;
-                    }
-
-                    if (inventar.getPocetPredmetu() >= 4) {
-                        System.out.println("Můžeš vybrat maximálně 4 předměty.");
-                        platnyVyber = false;
-                        break;
-                    }
-
-                    inventar.pridejPredmet(vybranyPredmet);
-
-                    System.out.println("Vybral sis: " + vybranyPredmet);
-
+                    vyber = Integer.parseInt(cislo);
                 } catch (NumberFormatException e) {
                     System.out.println("Neplatný vstup: " + cislo);
                     platnyVyber = false;
                     break;
                 }
+
+                if (vyber < 1 || vyber > nabidka.length) {
+                    System.out.println("Neplatná volba: " + cislo);
+                    platnyVyber = false;
+                    break;
+                }
+
+                Inventar.TypPredmetu vybranyPredmet = nabidka[vyber - 1];
+
+                // předmět už je v inventáři, nebo je v tomhle vstupu dvakrát
+                if (inventar.obsahujePredmet(vybranyPredmet) || noveVybery.contains(vybranyPredmet)) {
+                    System.out.println("Tento předmět už máš vybraný: " + vybranyPredmet);
+                    platnyVyber = false;
+                    break;
+                }
+
+                noveVybery.add(vybranyPredmet);
             }
 
-            if (inventar.getPocetPredmetu() < 4) {
-                System.out.println("Aktuálně vybráno: "
-                        + inventar.getPocetPredmetu() + "/4");
+            if (platnyVyber && inventar.getPocetPredmetu() + noveVybery.size() > 4) {
+                System.out.println("Můžeš vybrat maximálně 4 předměty.");
+                platnyVyber = false;
+            }
+
+            // 2. krok: předměty přidáme jen když byl celý vstup v pořádku
+            if (platnyVyber) {
+                for (Inventar.TypPredmetu predmet : noveVybery) {
+                    inventar.pridejPredmet(predmet);
+                    System.out.println("Vybral sis: " + predmet);
+                }
+            } else {
+                System.out.println(Barvy.cervena + "Nic se nepřidalo, zkus to znovu." + Barvy.reset);
             }
         }
 
