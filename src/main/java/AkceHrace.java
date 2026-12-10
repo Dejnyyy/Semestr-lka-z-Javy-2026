@@ -34,8 +34,12 @@ public class AkceHrace {
         if (predmet != null && pouzij(predmet)) {
             cas.vypisCas();
         }
-
-        return statistiky.get(Statistiky.Ukazatel.ZDRAVI) > 0;
+        // umřel jsem (hlad, zima, nebo syrové maso)
+        if (statistiky.get(Statistiky.Ukazatel.ZDRAVI) <= 0) {
+            System.out.println(Barvy.cervena + Barvy.thicc + "\nZEMŘEL JSI." + Barvy.reset);
+            return false;
+        }
+        return true;
     }
 
 
@@ -120,6 +124,8 @@ public class AkceHrace {
 
     public boolean odpocivej() {
         if (!cas.pridejHodiny(1, mapa.getPozice(), statistiky, klima)) {
+            // umřel jsem během odpočinku
+            System.out.println(Barvy.cervena + Barvy.thicc + "\nZEMŘEL JSI." + Barvy.reset);
             return false;
         }
 
