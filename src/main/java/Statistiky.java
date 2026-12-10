@@ -99,13 +99,13 @@ public class Statistiky {
 
             //čím nižší klima tím více nám to za každou hodinu bere teplotu a energie
             if (klima.getPocasi() == Klima.pocasi.JASNO) {
-                zmen(Ukazatel.TEPLOTA, -3);
+                zmen(Ukazatel.TEPLOTA, -1);
             } else if (klima.getPocasi() == Klima.pocasi.SNĚŽENÍ) {
-                zmen(Ukazatel.TEPLOTA, -4);
+                zmen(Ukazatel.TEPLOTA, -2);
             } else if (klima.getPocasi() == Klima.pocasi.MRÁZ) {
-                zmen(Ukazatel.TEPLOTA, -5);
+                zmen(Ukazatel.TEPLOTA, -3);
             } else if (klima.getPocasi() == Klima.pocasi.BOUŘE) {
-                zmen(Ukazatel.TEPLOTA, -6);
+                zmen(Ukazatel.TEPLOTA, -4);
             }
             if (klima.getPocasi() == Klima.pocasi.SNĚŽENÍ) {
                 zmen(Ukazatel.ENERGIE, -1);

@@ -30,7 +30,7 @@ public class Svet {
             case BOUŘE -> 6;
         };
         if (pozice.getNazev().equals("A Základní tábor") && ohen.hori()) {
-            staty.zmen(Statistiky.Ukazatel.TEPLOTA, ubytek + 5);
+            staty.zmen(Statistiky.Ukazatel.TEPLOTA, ubytek + 10);
         } else if (inventar.obsahujePredmet(Inventar.TypPredmetu.TERMODEKA)
                 || inventar.obsahujePredmet(Inventar.TypPredmetu.IZOLACNI_VLOZKA)) {
             staty.zmen(Statistiky.Ukazatel.TEPLOTA, 1);

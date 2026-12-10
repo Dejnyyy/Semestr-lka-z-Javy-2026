@@ -34,8 +34,12 @@ public class AkceHrace {
         if (predmet != null && pouzij(predmet)) {
             cas.vypisCas();
         }
-
-        return statistiky.get(Statistiky.Ukazatel.ZDRAVI) > 0;
+        // umřel jsem (hlad, zima, nebo syrové maso)
+        if (statistiky.get(Statistiky.Ukazatel.ZDRAVI) <= 0) {
+            System.out.println(Barvy.cervena + Barvy.thicc + "\nZEMŘEL JSI." + Barvy.reset);
+            return false;
+        }
+        return true;
     }
 
 
@@ -120,6 +124,8 @@ public class AkceHrace {
 
     public boolean odpocivej() {
         if (!cas.pridejHodiny(1, mapa.getPozice(), statistiky, klima)) {
+            // umřel jsem během odpočinku
+            System.out.println(Barvy.cervena + Barvy.thicc + "\nZEMŘEL JSI." + Barvy.reset);
             return false;
         }
 
@@ -153,7 +159,7 @@ public class AkceHrace {
             boolean uOhne = ohen != null && ohen.hori();
             boolean dobry = (spacak || uOhne) && statistiky.get(Statistiky.Ukazatel.TEPLOTA) >= 40
                     && statistiky.get(Statistiky.Ukazatel.PSYCHIKA) >= 30;
-            statistiky.zmen(Statistiky.Ukazatel.ENERGIE, (dobry ? 8 : 4) + (spacak ? 2 : 0));
+            statistiky.zmen(Statistiky.Ukazatel.ENERGIE, (dobry ? 12 : 8) + (spacak ? 4 : 2));
             statistiky.zmen(Statistiky.Ukazatel.PSYCHIKA, dobry ? 2 : -1);
         }
 
