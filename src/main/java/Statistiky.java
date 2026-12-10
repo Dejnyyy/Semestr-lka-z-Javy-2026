@@ -98,7 +98,6 @@ public class Statistiky {
             }
 
             //čím nižší klima tím více nám to za každou hodinu bere teplotu a energie
-            //TODO potřeba toto vynechat pokud člověk spí
             if (klima.getPocasi() == Klima.pocasi.JASNO) {
                 zmen(Ukazatel.TEPLOTA, -3);
             } else if (klima.getPocasi() == Klima.pocasi.SNĚŽENÍ) {
