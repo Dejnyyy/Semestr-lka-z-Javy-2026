@@ -19,7 +19,7 @@ public class Main {
         Lokace les = new Lokace("B Zasněžený les", "Dřevo, lov", false);
         Lokace jezero = new Lokace("C Zamrzlé jezero", "Voda, ryby", false);
         Lokace jeskyne = new Lokace("D Jeskyně", "Temná jeskyně plná zásob a nebezpečí.", true);
-        Lokace zajic = new Lokace("E Zajíc", "Rozhovor, otázka o lano", false);
+        Lokace zajic = new Lokace("E Zajíc", "Rozhovor", false);
 
 // Přidá to lokace do mapy
         mapa.pridejLokaci(tabor);
@@ -234,6 +234,7 @@ public class Main {
 
                 case "jdi jeskyne" -> {
                     if (mapa.jdiNaLokaci(jeskyne, inventar)) {
+                        menuAkci.vypis();
                         if (!posunCas(cas, mapa, statistiky, klima)) {
                             prikaz = "konec";
                         }
@@ -242,6 +243,7 @@ public class Main {
 
                 case "jdi zajic" -> {
                     if (mapa.jdiNaLokaci(zajic, inventar)) {
+                        menuAkci.vypis();
                         if (!posunCas(cas, mapa, statistiky, klima)) {
                             prikaz = "konec";
                         }
