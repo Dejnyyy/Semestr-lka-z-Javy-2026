@@ -65,12 +65,21 @@ public class Main {
         System.out.println(Barvy.zelena + "\nVyber si 4 předměty pro přežití." + Barvy.reset);
         System.out.println("\nČísla odděl mezerou.");
 
-        for (int i = 0; i < nabidka.length; i++) {
-            System.out.println(Barvy.thicc + (i + 1) + ". " + nabidka[i] + Barvy.reset);
-        }
-
         // Výběr čtyř předmětů
         while (inventar.getPocetPredmetu() < 4) {
+
+            // při každém pokusu se znovu vypíše nabídka, co už máš a kolik
+            System.out.println("\n------------------------------");
+            System.out.println("Vybráno: " + inventar.getPocetPredmetu() + "/4");
+            System.out.println("------------------------------");
+
+            for (int i = 0; i < nabidka.length; i++) {
+                if (inventar.obsahujePredmet(nabidka[i])) {
+                    System.out.println(Barvy.zelena + "[x] " + (i + 1) + ". " + nabidka[i] + " (vybráno)" + Barvy.reset);
+                } else {
+                    System.out.println(Barvy.thicc + "[ ] " + (i + 1) + ". " + nabidka[i] + Barvy.reset);
+                }
+            }
 
             System.out.print(Barvy.zelena + "\nZadej čísla předmětů: " + Barvy.reset);
 
@@ -123,12 +132,7 @@ public class Main {
                     System.out.println("Vybral sis: " + predmet);
                 }
             } else {
-                System.out.println("Nic se nepřidalo, zkus to znovu.");
-            }
-
-            if (inventar.getPocetPredmetu() < 4) {
-                System.out.println("Aktuálně vybráno: "
-                        + inventar.getPocetPredmetu() + "/4");
+                System.out.println(Barvy.cervena + "Nic se nepřidalo, zkus to znovu." + Barvy.reset);
             }
         }
 
