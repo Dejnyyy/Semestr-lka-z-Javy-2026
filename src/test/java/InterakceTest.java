@@ -46,7 +46,9 @@ class InterakceTest {
         ohen = new Ohen(cas, klima);
 
         svet = new Svet(cas, statistiky, klima, mapa, inventar, ohen, new NahodaNula());
-        menu = new MenuAkci(svet, tabor, les, jezero);
+        Lokace jeskyne = new Lokace("D Jeskyně", "Zásoby", true);
+        Lokace zajic = new Lokace("E Zajíc", "Rozhovor", false);
+        menu = new MenuAkci(svet, tabor, les, jezero, jeskyne, zajic);
         statistiky.setSvet(svet);
     }
 

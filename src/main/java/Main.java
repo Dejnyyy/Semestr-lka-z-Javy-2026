@@ -139,7 +139,7 @@ public class Main {
         // akce s předměty (oheň, dřevo, voda, lov, jídlo)
         Ohen ohen = new Ohen(cas, klima);
         Svet svet = new Svet(cas, statistiky, klima, mapa, inventar, ohen, new Random());
-        MenuAkci menuAkci = new MenuAkci(svet, tabor, les, jezero, zajic);
+        MenuAkci menuAkci = new MenuAkci(svet, tabor, les, jezero, jeskyne, zajic);
         statistiky.setSvet(svet);
         akce.setOhen(ohen);
         ulozeni.setOhen(ohen);

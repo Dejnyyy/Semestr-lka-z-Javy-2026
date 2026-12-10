@@ -10,7 +10,7 @@ public class MenuAkci {
     private final Lokace tabor;
     private final HashMap<Lokace, List<Interakce>> akce = new HashMap<>();
 
-    public MenuAkci(Svet svet, Lokace tabor, Lokace les, Lokace jezero, Lokace zajic) {
+    public MenuAkci(Svet svet, Lokace tabor, Lokace les, Lokace jezero, Lokace jeskyne, Lokace zajic) {
         this.svet = svet;
         this.tabor = tabor;
 
@@ -33,6 +33,10 @@ public class MenuAkci {
         akce.put(jezero, List.of(
                 new SberVody(svet),
                 new Lov(svet, true)
+        ));
+
+        akce.put(jeskyne, List.of(
+                new ProhledaniJeskyne(svet)
         ));
 
         akce.put(zajic, List.of(
