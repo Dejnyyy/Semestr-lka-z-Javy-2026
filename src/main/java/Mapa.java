@@ -62,6 +62,12 @@ public class Mapa {
             return false;
         }
 
+        // lano se při slanění do jeskyně spotřebuje
+        if (cil.isPotrebujeLano()) {
+            inventar.getPredmety().remove(Inventar.TypPredmetu.LANO);
+            System.out.println("Slanil ses dolů. Lano zůstalo v jeskyni.");
+        }
+
         pozice = cil;
 
         System.out.println("Přesunul ses do lokace: " + pozice.getNazev());

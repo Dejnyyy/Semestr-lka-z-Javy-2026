@@ -95,4 +95,13 @@ class MapaTest {
         assertTrue(podarilo);
         assertEquals(jeskyne, mapa.getPozice());
     }
+
+    @Test
+    void lanoSePoVstupuDoJeskyneSpotrebuje() {
+        inventar.pridejPredmet(Inventar.TypPredmetu.LANO);
+        mapa.jdiNaLokaci(les, inventar);
+        mapa.jdiNaLokaci(jeskyne, inventar);
+
+        assertFalse(inventar.obsahujePredmet(Inventar.TypPredmetu.LANO));
+    }
 }
