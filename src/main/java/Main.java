@@ -1,9 +1,9 @@
-
+import java.io.IOException;
 import java.util.Random;
 import java.util.Scanner;
 public class Main {
 
-    public static void main(String[] args) {
+    public static void main(String[] args) throws IOException  {
          Mapa mapa = new Mapa();
 
          // Vytvoření statistik
@@ -35,7 +35,8 @@ public class Main {
         mapa.propojLokace(les, zajic);
         mapa.propojLokace(jezero, jeskyne);
 
-        Scanner ctecka = new Scanner(System.in);
+        Konzole konzole = new Konzole();
+        Scanner ctecka = konzole.getScanner();
 
         Inventar inventar = new Inventar();
 
@@ -296,7 +297,7 @@ public class Main {
 
         }
 
-        ctecka.close();
+        konzole.close();
     }
 
     private static boolean posunCas(
